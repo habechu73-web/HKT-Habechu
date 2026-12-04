@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKT 家居寬頻萬事屋｜網上銷售部門 - 12月聖誕節特惠光纖寬頻月費</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFDF9;
+      color: #1E293B;
+    }
+    /* 聖誕暖光金邊光暈 */
+    .xmas-gold-glow {
+      box-shadow: 0 12px 32px -8px rgba(217, 119, 6, 0.25);
+    }
+    /* 飄雪畫布層 */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+    /* 聖誕燈串頂部裝飾條 */
+    .xmas-garland-bar {
+      background: repeating-linear-gradient(
+        90deg,
+        #0F3D2E 0px,
+        #0F3D2E 28px,
+        #B91C1C 28px,
+        #B91C1C 56px,
+        #D97706 56px,
+        #D97706 84px
+      );
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-amber-200 selection:text-[#0F3D2E]">
+
+  <!-- 背景飄雪 Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- 頂部聖誕彩帶裝飾線 -->
+  <div class="h-1.5 w-full xmas-garland-bar"></div>
+
+  <!-- 1. 頂部黏性導航列 (Sticky Navbar) -->
+  <header class="sticky top-0 z-50 bg-[#0F3D2E]/95 backdrop-blur-md border-b border-amber-400/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- 品牌 Logo 與部門名稱 -->
+        <a href="#top" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] border border-amber-300/60 flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
+            🎄
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-white font-black text-base sm:text-lg tracking-tight truncate">HKT 家居寬頻萬事屋</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-[#0F3D2E]">
+                12月聖誕版
+              </span>
+            </div>
+            <p class="text-amber-300 text-xs font-bold tracking-wider truncate">HKT網上行官方網上銷售部門</p>
+          </div>
+        </a>
+
+        <!-- 桌面版導航連結 -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-amber-50/90">
+          <a href="#plans" class="hover:text-amber-300 transition-colors">🎁 聖誕精選計劃</a>
+          <a href="#recommender" class="hover:text-amber-300 transition-colors">⚡ 速度配對器</a>
+          <a href="#coverage-form" class="hover:text-amber-300 transition-colors">📍 十八區覆蓋查詢</a>
+          <a href="#faq" class="hover:text-amber-300 transition-colors">❓ 常見問題</a>
+        </nav>
+
+        <!-- 右側功能按鈕：飄雪開關 + WhatsApp 查詢 -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            id="snow-toggle-btn"
+            type="button"
+            onclick="toggleSnow()"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/30 transition-all cursor-pointer flex items-center gap-1.5"
+            aria-label="切換背景飄雪特效"
+          >
+            <span id="snow-toggle-text">❄️ 飄雪：開</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openDefaultWhatsApp()"
+            class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <span>🎅 WhatsApp 查詢</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 12月聖誕節主視覺橫幅 (Festive Hero Section) -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white py-16 sm:py-24 border-b-4 border-amber-400/60">
+    <!-- 裝飾性聖誕背景光斑 -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-red-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- 部門與聖誕限定徽章 -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-black/25 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-6 backdrop-blur-sm">
+        <span>🎄 HKT 家居寬頻萬事屋｜網上銷售部門</span>
+        <span class="text-amber-400">•</span>
+        <span class="text-white">12月聖誕狂歡限時</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
+        聖誕極速光纖入屋盛典
+        <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-200">
+          新登記及轉台專享節日優惠月費
+        </span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-amber-50/90 max-w-2xl mx-auto leading-relaxed">
+        經 <strong class="text-amber-300">網上銷售部門</strong> 辦理全新光纖寬頻安裝或由其他供應商轉台，即享聖誕限定折實月費及豁免安裝費，全港 18 區專人一對一跟進！
+      </p>
+
+      <!-- 主行動呼籲按鈕區 -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          type="button"
+          onclick="openDefaultWhatsApp()"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-xl shadow-black/25 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>🎄 立即 WhatsApp 查詢聖誕優惠</span>
+        </button>
+        <a
+          href="#plans"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-white/10 hover:bg-white/20 text-white border border-amber-300/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2"
+        >
+          <span>✨ 瀏覽 12 月精選寬頻計劃</span>
+        </a>
+      </div>
+
+      <!-- 三大聖誕信心保證指標 -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <div class="text-amber-300 font-black text-xl sm:text-2xl">🎄 豁免最高$980安裝費</div>
+          <div class="text-amber-50/85 text-xs sm:text-sm mt-1">光纖寬頻指定地址豁免安裝費</div>
+        </div>
+        <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <div class="text-emerald-300 font-black text-xl sm:text-2xl">📶 5G 免安裝即插即用</div>
+          <div class="text-amber-50/85 text-xs sm:text-sm mt-1">250GB + 無限數據 · 14日試用保證</div>
+        </div>
+        <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <div class="text-rose-200 font-black text-xl sm:text-2xl">🎅 1 對 1 專人</div>
+          <div class="text-amber-50/85 text-xs sm:text-sm mt-1">12月聖誕假期照常快速回覆跟進</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 精選寬頻計劃與價格比較區 (#plans) - 統一列表無屋宇分類 -->
+  <section id="plans" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#991B1B] bg-red-100 border border-red-200 px-3.5 py-1 rounded-full">
+        🎅 聖誕限定 · 光纖寬頻及 5G 家居寬頻統一格價
+      </span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">選擇適合你屋企嘅聖誕寬頻計劃</h2>
+      <p class="mt-3 text-slate-600 text-sm sm:text-base">
+        以下列出 12 月新登記安裝及轉台之光纖寬頻與 5G 家居寬頻計劃，實際覆蓋及優惠會按你提交嘅大廈地址為你精準核對。
+      </p>
+    </div>
+
+    <!-- 統一計劃卡片網格 (由 JS 動態渲染) -->
+    <div id="plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      <!-- 卡片內容由 JS 自動注入 -->
+    </div>
+
+    <!-- 聖誕額外加購提示條 -->
+    <div class="mt-10 bg-gradient-to-r from-amber-50 via-[#FFF8EB] to-red-50 border border-amber-300/80 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-[#B91C1C] text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+          📺
+        </div>
+        <div>
+          <h3 class="font-black text-[#0F3D2E] text-base">12月聖誕限定：免搬遷費保證 + 精選娛樂組合優惠價加配</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            凡於 12 月經網上銷售部門成功登記新安裝或轉台，可享優惠價加配 Now TV 精選娛樂／體育組合。
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="openDefaultWhatsApp('你好！我想查詢【HKT 家居寬頻萬事屋｜網上銷售部門】12月聖誕光纖計劃及 Now TV 加配組合詳情。')"
+        class="w-full md:w-auto px-5 py-3 rounded-xl bg-[#0F3D2E] hover:bg-[#14532D] text-amber-300 font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
+      >
+        查詢加配組合詳情 →
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. 互動聖誕家居寬頻速度配對器 (#recommender) -->
+  <section id="recommender" class="py-16 sm:py-20 bg-gradient-to-b from-[#F5EFE6]/70 to-[#FFFDF9] border-y border-amber-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F3D2E] bg-emerald-100 border border-emerald-200 px-3.5 py-1 rounded-full">
+          ⚡ 30秒智能測試 · 搵出最適合你嘅聖誕光纖速度
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">聖誕家居寬頻速度配對器</h2>
+        <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
+          揀選你屋企嘅人數同日常上網習慣，我哋即時為你配對最抵用、最流暢嘅 12 月聖誕寬頻計劃！
+        </p>
+      </div>
+
+      <div class="mt-10 bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-200 p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 左側選項區 -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <label class="block text-sm font-black text-[#0F3D2E] mb-3">1. 屋企同時上網人數及使用需求：</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="household-options">
+                <button type="button" data-tier="light" onclick="updateRecommender('light')" class="rec-btn text-left p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition-all cursor-pointer">
+                  <div class="font-black text-[#0F3D2E] text-sm">🏠 單人/1–4 人小家庭</div>
+                  <div class="text-xs text-slate-500 mt-1">約 3–6 部裝置，日常睇片、視像通話</div>
+                </button>
+                <button type="button" data-tier="medium" onclick="updateRecommender('medium')" class="rec-btn text-left p-4 rounded-2xl border-2 border-[#B91C1C] bg-red-50/50 transition-all cursor-pointer">
+                  <div class="font-black text-[#0F3D2E] text-sm">👨‍👩‍👧‍👦 4–6 人標準家庭</div>
+                  <div class="text-xs text-slate-500 mt-1">約 7–15 部裝置，電競打機、4K 串流、WFH 會議同時進行</div>
+                </button>
+                <button type="button" data-tier="heavy" onclick="updateRecommender('heavy')" class="rec-btn text-left p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition-all cursor-pointer">
+                  <div class="font-black text-[#0F3D2E] text-sm">📶 唐樓 / 村屋 / 免拉線首選</div>
+                  <div class="text-xs text-slate-500 mt-1">指定地址無需安裝即插即用，配備 Wi-Fi 6 Router</div>
+                </button>
+                <button type="button" data-tier="ultra" onclick="updateRecommender('ultra')" class="rec-btn text-left p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition-all cursor-pointer">
+                  <div class="font-black text-[#0F3D2E] text-sm">🚀 5G 極速多裝置家庭</div>
+                  <div class="text-xs text-slate-500 mt-1">指定地址免安裝即插即用，升級配備 Wi-Fi 7 Router</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 額外情境勾選 -->
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#991B1B] mb-2">✨ 聖誕貼心提示：</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                無論你屋企適合<strong>光纖入屋（豁免最高$980安裝費）</strong>定係<strong>5G 家居寬頻服務（無需安裝、即插即用兼享 14 日試用保證）</strong>，我哋都可以按你嘅大廈地址為你即時核對最佳方案！
+              </p>
+            </div>
+          </div>
+
+          <!-- 右側推薦結果卡片 -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-br from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-7 border-2 border-amber-400 shadow-xl">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#0F3D2E] text-xs font-black">
+                🎅 聖誕智能配對結果
+              </div>
+              <div id="rec-speed" class="mt-4 text-3xl sm:text-4xl font-black text-white tracking-tight">2500M</div>
+              <div id="rec-title" class="mt-1 text-base font-bold text-amber-300">皇牌之選</div>
+              <div class="mt-3 flex items-baseline gap-1">
+                <span class="text-xs text-amber-100/80">聖誕月費 HK$</span>
+                <span id="rec-price" class="text-3xl font-black text-white">148</span>
+                <span class="text-xs text-amber-100/80">/月起</span>
+              </div>
+              <p id="rec-desc" class="mt-4 text-xs sm:text-sm text-amber-50/90 leading-relaxed border-t border-amber-300/25 pt-4">
+                最適合 3–4 人家庭同時串流 4K 影片、居家辦公視像會議及多部手機連接，流暢穩定無阻。
+              </p>
+              <button
+                id="rec-wa-btn"
+                type="button"
+                onclick="inquireRecommendedPlan()"
+                class="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#0F3D2E] font-black text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>🎄 WhatsApp 查詢此聖誕推薦計劃</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 十八區覆蓋查詢及快速報價表單 (#coverage-form) -->
+  <section id="coverage-form" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- 左側說明欄 -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#991B1B] bg-red-100 border border-red-200 px-3.5 py-1 rounded-full">
+          📍 全港 18 區極速查線 · 網上銷售部門專人跟進
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#0F3D2E] leading-tight">
+          立即查詢你屋苑嘅 12 月聖誕專屬報價
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          唔同屋苑大廈可能享有指定聖誕折實月費優惠！填寫以下簡單資料，系統會即時為你整理查詢摘要並轉駁至 <strong>HKT 家居寬頻萬事屋｜網上銷售部門</strong> 專員 WhatsApp 報價。
+        </p>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 text-[#0F3D2E] border border-emerald-200 flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">支援全港 18 區光纖及 5G 覆蓋查詢</h4>
+              <p class="text-xs text-slate-500 mt-0.5">涵蓋各類住宅大廈、屋苑、單幢樓、唐樓及村屋覆蓋查核。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-red-100 text-[#B91C1C] border border-red-200 flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">專注新登記安裝及轉台優惠</h4>
+              <p class="text-xs text-slate-500 mt-0.5">現有其他寬頻供應商客戶可提前最多 180 日預訂，鎖定 12 月聖誕優惠價，舊約到期日無縫銜接。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-amber-100 text-[#D97706] border border-amber-200 flex items-center justify-center font-bold shrink-0">✓</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">全程免費查線，絕無強迫消費</h4>
+              <p class="text-xs text-slate-500 mt-0.5">先為你核對地址覆蓋及列明所有月費細則，滿意先至落實申請。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側表單卡片 -->
+      <div class="lg:col-span-7 bg-white rounded-3xl shadow-xl shadow-amber-900/5 border-2 border-amber-200/90 p-6 sm:p-9">
+        <div class="flex items-center justify-between border-b border-amber-100 pb-4 mb-6">
+          <div>
+            <h3 class="text-xl font-black text-[#0F3D2E]">🎄 12月聖誕寬頻報價及覆蓋查詢表</h3>
+            <p class="text-xs text-slate-500 mt-0.5">填妥後一鍵發送至 WhatsApp，最快 5 分鐘內回覆</p>
+          </div>
+          <span class="text-2xl">🎁</span>
+        </div>
+
+        <form id="quote-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 申請類型 (僅限新登記及轉台) -->
+            <div>
+              <label for="apply-type" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">申請類型 *</label>
+              <select id="apply-type" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="新登記安裝">新登記安裝</option>
+                <option value="由其他供應商轉台">由其他供應商轉台</option>
+              </select>
+            </div>
+
+            <!-- 香港十八區 -->
+            <div>
+              <label for="district" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">所屬地區 (香港十八區) *</label>
+              <select id="district" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="">-- 請選擇地區 --</option>
+                <optgroup label="九龍區">
+                  <option value="油尖旺區">油尖旺區</option>
+                  <option value="深水埗區">深水埗區</option>
+                  <option value="九龍城區">九龍城區</option>
+                  <option value="黃大仙區">黃大仙區</option>
+                  <option value="觀塘區">觀塘區</option>
+                </optgroup>
+                <optgroup label="香港島">
+                  <option value="中西區">中西區</option>
+                  <option value="灣仔區">灣仔區</option>
+                  <option value="東區">東區</option>
+                  <option value="南區">南區</option>
+                </optgroup>
+                <optgroup label="新界及離島">
+                  <option value="葵青區">葵青區</option>
+                  <option value="荃灣區">荃灣區</option>
+                  <option value="屯門區">屯門區</option>
+                  <option value="元朗區">元朗區</option>
+                  <option value="北區">北區</option>
+                  <option value="大埔區">大埔區</option>
+                  <option value="沙田區">沙田區</option>
+                  <option value="西貢區 (將軍澳)">西貢區 (將軍澳)</option>
+                  <option value="離島區">離島區</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <!-- 屋苑/大廈名稱 -->
+          <div>
+            <label for="estate" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">屋苑 / 大廈名稱及座數 (方便精準查線) *</label>
+            <input
+              type="text"
+              id="estate"
+              required
+              placeholder="例如：太古城高安閣 / 沙田第一城 1 座 / 彌敦道 XX 號大廈"
+              class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 心水寬頻速度 -->
+            <div>
+              <label for="preferred-plan" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水聖誕寬頻計劃</label>
+              <select id="preferred-plan" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="2500M 皇牌之選 ($148/月起)">2500M 皇牌之選 ($148/月起)</option>
+                <option value="1000M 光纖入門版 ($108/月起)">1000M 光纖入門版 ($108/月起)</option>
+                <option value="5G 家居寬頻服務(✨指定地址) - Wifi 6 Router ($108/月)">5G 家居寬頻服務(✨指定地址) - Wifi 6 Router ($108/月)</option>
+                <option value="5G 家居寬頻服務(✨指定地址) - Wifi 7 Router ($168/月)">5G 家居寬頻服務(✨指定地址) - Wifi 7 Router ($168/月)</option>
+                <option value="未決定，請專員按地址推薦最抵計劃">未決定，請專員按地址推薦最抵計劃</option>
+              </select>
+            </div>
+
+            <!-- 聯絡稱呼 -->
+            <div>
+              <label for="customer-name" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">聯絡稱呼 *</label>
+              <input
+                type="text"
+                id="customer-name"
+                required
+                placeholder="例如：陳先生 / 李小姐"
+                class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+            </div>
+          </div>
+
+          <!-- 備註 / 預計生效日期 -->
+          <div>
+            <label for="remarks" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">預計安裝 / 轉台日期或特別查詢 (選填)</label>
+            <input
+              type="text"
+              id="remarks"
+              placeholder="例如：12月20日入伙 / 現有合約下月底到期，想查詢轉台生效安排"
+              class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <!-- 提交按鈕 -->
+          <button
+            type="submit"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] hover:from-[#991B1B] hover:to-[#651515] text-white font-black text-base shadow-lg shadow-red-900/20 border border-amber-300/40 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
+          >
+            <span>🎅 生成報價單並一鍵傳送至 WhatsApp</span>
+          </button>
+        </form>
+
+        <!-- 提交後即時顯示的報價摘要提示框 (取代 alert) -->
+        <div id="form-result-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-[#0F3D2E]">
+          <div class="font-black flex items-center gap-2 text-base">
+            <span>🎄 已為你準備好聖誕查詢摘要！</span>
+          </div>
+          <pre id="form-summary-text" class="mt-2 whitespace-pre-wrap font-sans text-xs sm:text-sm bg-white p-3.5 rounded-xl border border-emerald-200 text-slate-700"></pre>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" id="retry-wa-btn" class="px-4 py-2 rounded-xl bg-[#0F3D2E] text-amber-300 font-bold text-xs cursor-pointer">
+              再次開啟 WhatsApp 傳送
+            </button>
+            <button type="button" onclick="copySummaryText()" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-[#0F3D2E] font-bold text-xs cursor-pointer">
+              複製查詢內容
+            </button>
+            <span id="copy-feedback" class="text-xs font-bold text-emerald-700 self-center hidden">✓ 已複製！</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 常見問題 FAQ Accordion (#faq) - 零續約字眼 -->
+  <section id="faq" class="py-16 sm:py-20 bg-[#F8F3EA]/60 border-t border-amber-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F3D2E] bg-amber-100 border border-amber-300 px-3.5 py-1 rounded-full">
+          ❓ 常見問題
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">申請及寬頻常見問題</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#0F3D2E] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
+            <span>Q1. 2x1000M 多連接寬頻是什麼？</span>
+            <span class="faq-icon text-xl font-normal text-[#B91C1C]">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
+            2x1000M 多連接寬頻服務以提供 <strong>兩組擁有獨立IP 1000M的線路 <strong>，可分隔不同的應用及連線，提升寬頻上網質素。
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#0F3D2E] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
+            <span>Q2. 我現時用緊其他寬頻供應商，可以提早幾耐做轉台優惠登記？</span>
+            <span class="faq-icon text-xl font-normal text-[#B91C1C]">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
+            由其他寬頻供應商轉台之客戶，最快可於現有合約到期前 <strong>一年</strong> 預先登記並鎖定 12 月聖誕限定優惠價！你可以自選生效日期</strong> （一年內生效）</strong> ，確保新舊寬頻無縫銜接，唔會出現斷網空窗期或雙重交費。
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#0F3D2E] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
+            <span>Q3. NETVIGATOR SHIELD是什麼？</span>
+            <span class="faq-icon text-xl font-normal text-[#B91C1C]">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
+            NETVIGATOR SHIELD為所有連接至家中網上行寬頻的裝置提供即時保護。
+            毋須安裝任何軟件便可保障您家居網絡的網上安全。任何物聯網裝置，包括智能電話、平板電腦、Mac 及個人電腦，只須簡單地連接到您的網上行寬頻網絡，即可有助抵禦網路釣魚、惡意軟體及阻止潛在的殭屍網絡連接。
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#0F3D2E] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
+            <span>Q4. 12月聖誕假期期間照常接受申請及預約安裝嗎？</span>
+            <span class="faq-icon text-xl font-normal text-[#B91C1C]">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
+            照常服務！網上銷售部門於 12 月整個聖誕月及公眾假期期間均設有專人線上跟進報價及處理新登記／轉台申請，最快可安排數個工作天內上門安裝光纖寬頻。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 聖誕主題頁尾 (Footer) -->
+  <footer class="bg-[#0F3D2E] text-amber-50/85 border-t-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-amber-300/20">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-black text-xl">
+            <span>🎄</span>
+            <span>HKT 家居寬頻萬事屋</span>
+          </div>
+          <p class="text-amber-300 text-sm font-bold mt-1">網上銷售部門｜12月聖誕節特惠光纖寬頻平台</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#plans" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">聖誕精選計劃</a>
+          <a href="#recommender" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">速度配對器</a>
+          <a href="#coverage-form" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">覆蓋查詢表</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-amber-100/65 leading-relaxed">
+        <p>
+          * 條款及細則：優惠適用於指定地址並受條款及細則約束。
+        </p>
+        <p class="whitespace-nowrap font-semibold text-amber-200/80">
+          © 2026 HKT 家居寬頻萬事屋｜網上銷售部門
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. 右下角浮動 WhatsApp 聖誕查詢按鈕 -->
+  <button
+    type="button"
+    onclick="openDefaultWhatsApp()"
+    class="fixed bottom-5 right-5 z-50 group flex items-center gap-2.5 bg-gradient-to-r from-[#16A34A] to-[#15803D] hover:from-[#15803D] hover:to-[#166534] text-white px-4 sm:px-5 py-3.5 rounded-full shadow-2xl border-2 border-amber-300 transition-all transform hover:scale-105 cursor-pointer"
+    aria-label="WhatsApp 聯絡 HKT 家居寬頻萬事屋網上銷售部門"
+  >
+    <span class="text-xl">💬</span>
+    <div class="text-left">
+      <div class="text-[11px] font-bold text-amber-200 leading-none">專人報價</div>
+      <div class="text-xs sm:text-sm font-black leading-tight mt-0.5">WhatsApp 查詢</div>
+    </div>
+  </button>
+
+  <script>
+    // ==========================================
+    // 網站核心設定與數據（可在此自由修改）
+    // ==========================================
+    const SITE_CONFIG = {
+      brandName: "HKT 家居寬頻萬事屋",
+      departmentName: "網上銷售部門",
+      whatsappNumber: "85254359788", // 已設定為你的 852 WhatsApp 電話號碼
+      defaultWhatsAppMessage: "你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月聖誕節光纖寬頻／5G 家居寬頻新登記或轉台優惠。"
+    };
+
+    // 統一寬頻計劃數據庫（無私人住宅/公屋分類，無續約字眼，包含 5G 家居寬頻計劃）
+    const PLANS_DATA = [
+      {
+        id: "1000m-xmas",
+        speed: "1000M",
+        name: "光纖入門版",
+        price: "108",
+        contract: "36 個月合約",
+        popular: false,
+        tag: "❄️ 光纖入門 · 高性價比",
+        perks: [
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "獨立光纖入屋穩定低延遲",
+          "豁免最高$980安裝費"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "2500m-xmas",
+        speed: "2500M",
+        name: "皇牌之選",
+        price: "148",
+        contract: "36 個月合約",
+        popular: true,
+        tag: "🎄 人氣首選 · 最多家庭選用",
+        perks: [
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻極速體驗",
+          "Netvigator Shield 防毒服務",
+          "豁免最高$980安裝費"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "5g-108-xmas",
+        speed: "5G 家居寬頻 Wifi 6",
+        name: "5G 家居寬頻服務(✨指定地址)",
+        price: "108",
+        contract: "36個月合約",
+        popular: false,
+        tag: "📶 免拉線 · 即插即用",
+        perks: [
+          "Wifi 6 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
+        ],
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
+      },
+      {
+        id: "5g-168-xmas",
+        speed: "5G 家居寬頻 Wifi 7",
+        name: "5G 家居寬頻服務(✨指定地址)",
+        price: "168",
+        contract: "36個月合約",
+        popular: false,
+        tag: "🚀 5G 旗艦 · 配 Wi-Fi 7",
+        perks: [
+          "Wifi 7 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
+        ],
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
+      }
+    ];
+
+    // 速度配對器資料庫
+    const RECOMMENDER_TIERS = {
+      light: {
+        speed: "1000M",
+        title: "光纖入門版",
+        price: "108",
+        desc: "適合 1–2 人小家庭日常煲劇、視像通話及瀏覽網頁，獨立光纖入屋並享豁免最高$980安裝費。"
+      },
+      medium: {
+        speed: "2500M",
+        title: "皇牌之選",
+        price: "148",
+        desc: "最適合 3–4 人家庭同時串流 4K 影片、居家辦公視像會議及多部手機連接，享豁免最高$980安裝費。"
+      },
+      heavy: {
+        speed: "5G 家居寬頻 ($108)",
+        title: "5G 家居寬頻服務(✨指定地址) · Wifi 6 Router",
+        price: "108",
+        desc: "36個月合約，包 Wifi 6 Router、250GB + 無限數據、Netvigator Shield 防毒服務、14日試用保證及無需安裝即插即用。"
+      },
+      ultra: {
+        speed: "5G 家居寬頻 ($168)",
+        title: "5G 家居寬頻服務(✨指定地址) · Wifi 7 Router",
+        price: "168",
+        desc: "36個月合約，升級配備 Wifi 7 Router、250GB + 無限數據、Netvigator Shield 防毒服務、14日試用保證及無需安裝即插即用。"
+      }
+    };
+
+    let currentRecommendedTier = "medium";
+    let lastGeneratedWhatsAppUrl = "";
+
+    // ==========================================
+    // WhatsApp 跳轉輔助函式
+    // ==========================================
+    function openWhatsAppWithText(message) {
+      const encoded = encodeURIComponent(message);
+      const url = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openDefaultWhatsApp(customMsg) {
+      openWhatsAppWithText(customMsg || SITE_CONFIG.defaultWhatsAppMessage);
+    }
+
+    // ==========================================
+    // 渲染統一寬頻計劃卡片（支援額外數據備註欄）
+    // ==========================================
+    function renderPlans() {
+      const grid = document.getElementById("plans-grid");
+      if (!grid) return;
+
+      grid.innerHTML = PLANS_DATA.map((plan) => {
+        const isPop = plan.popular;
+        const cardClass = isPop
+          ? "relative bg-gradient-to-b from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-7 xmas-gold-glow border-2 border-amber-400 flex flex-col justify-between transform lg:-translate-y-2"
+          : "relative bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg shadow-amber-900/5 border border-amber-200/90 flex flex-col justify-between hover:border-amber-400 transition-all";
+
+        const badgeClass = isPop
+          ? "bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
+          : "bg-red-50 text-[#991B1B] border border-red-200/80";
+
+        const checkColor = isPop ? "text-amber-300" : "text-[#0F3D2E]";
+        const subTextColor = isPop ? "text-amber-100/75" : "text-slate-500";
+        const dividerColor = isPop ? "border-amber-300/25" : "border-amber-100";
+
+        const perksHtml = plan.perks
+          .map(
+            (perk) => `
+            <li class="flex items-start gap-2.5 text-sm">
+              <span class="${checkColor} font-bold mt-0.5">✓</span>
+              <span class="${isPop ? "text-amber-50" : "text-slate-600"}">${perk}</span>
+            </li>
+          `
+          )
+          .join("");
+
+        const extraNoteHtml = plan.extraNote
+          ? `<div class="mt-4 p-3 rounded-2xl text-xs leading-relaxed ${
+              isPop
+                ? "bg-white/10 text-amber-100 border border-amber-300/30"
+                : "bg-amber-50/90 text-slate-700 border border-amber-200/80"
+            }">${plan.extraNote}</div>`
+          : "";
+
+        return `
+          <div class="${cardClass}">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-4">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full ${badgeClass}">${plan.tag}</span>
+              </div>
+              <div class="text-3xl sm:text-4xl font-black tracking-tight ${isPop ? "text-white" : "text-[#0F3D2E]"}">${plan.speed}</div>
+              <div class="text-sm font-bold mt-1.5 ${isPop ? "text-amber-300" : "text-[#B91C1C]"}">${plan.name}</div>
+
+              <div class="mt-5 pb-5 border-b ${dividerColor} flex items-baseline gap-1">
+                <span class="text-sm font-bold ${subTextColor}">月費 $</span>
+                <span class="text-4xl font-black tracking-tight">${plan.price}</span>
+                <span class="text-xs ${subTextColor}">/月</span>
+              </div>
+              <div class="mt-2 text-xs font-semibold ${subTextColor}">${plan.contract} · 新登記安裝及轉台適用</div>
+
+              <ul class="mt-5 space-y-2.5">
+                ${perksHtml}
+              </ul>
+
+              ${extraNoteHtml}
+            </div>
+
+            <div class="mt-7 space-y-2.5">
+              <button
+                type="button"
+                data-plan-id="${plan.id}"
+                class="plan-wa-btn w-full py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  isPop
+                    ? "bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#0F3D2E] shadow-md"
+                    : "bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white border border-amber-300/40"
+                }"
+              >
+                <span>🎄 立即 WhatsApp 查詢優惠</span>
+              </button>
+              <button
+                type="button"
+                data-plan-id="${plan.id}"
+                class="plan-select-btn w-full py-2.5 rounded-xl font-semibold text-xs border transition-colors cursor-pointer ${
+                  isPop
+                    ? "border-amber-300/40 text-amber-100 hover:bg-white/10"
+                    : "border-amber-200 text-[#0F3D2E] hover:bg-amber-50"
+                }"
+              >
+                選取並填寫覆蓋查詢表
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 綁定卡片事件監聽器
+      document.querySelectorAll(".plan-wa-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = PLANS_DATA.find((p) => p.id === btn.dataset.planId);
+          if (!plan) return;
+          const routerInfo = plan.perks[0] ? ` (${plan.perks[0]})` : "";
+          const msg = `你好！我想向【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】查詢 12 月聖誕優惠：【${plan.name}${routerInfo} - 月費$${plan.price} / ${plan.contract}】嘅新登記／轉台及指定地址覆蓋。`;
+          openWhatsAppWithText(msg);
+        });
+      });
+
+      document.querySelectorAll(".plan-select-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = PLANS_DATA.find((p) => p.id === btn.dataset.planId);
+          if (!plan) return;
+          const selectEl = document.getElementById("preferred-plan");
+          if (selectEl) {
+            for (let i = 0; i < selectEl.options.length; i++) {
+              if (selectEl.options[i].value.includes(`$${plan.price}`) && selectEl.options[i].value.includes(plan.speed.split(" ")[0])) {
+                selectEl.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          const formSection = document.getElementById("coverage-form");
+          if (formSection) {
+            formSection.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    // ==========================================
+    // 速度配對器邏輯
+    // ==========================================
+    function updateRecommender(tierKey) {
+      currentRecommendedTier = tierKey;
+      const info = RECOMMENDER_TIERS[tierKey];
+      if (!info) return;
+
+      document.getElementById("rec-speed").textContent = info.speed;
+      document.getElementById("rec-title").textContent = info.title;
+      document.getElementById("rec-price").textContent = info.price;
+      document.getElementById("rec-desc").textContent = info.desc;
+
+      document.querySelectorAll(".rec-btn").forEach((btn) => {
+        if (btn.dataset.tier === tierKey) {
+          btn.classList.remove("border-amber-200");
+          btn.classList.add("border-[#B91C1C]", "bg-red-50/50");
+        } else {
+          btn.classList.remove("border-[#B91C1C]", "bg-red-50/50");
+          btn.classList.add("border-amber-200");
+        }
+      });
+    }
+
+    function inquireRecommendedPlan() {
+      const info = RECOMMENDER_TIERS[currentRecommendedTier];
+      const msg = `你好！我透過聖誕速度配對器揀選咗【${info.speed} ${info.title} ($${info.price}/月起)】，想向【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】查詢新登記／轉台優惠及大廈覆蓋。`;
+      openWhatsAppWithText(msg);
+    }
+
+    // ==========================================
+    // 十八區覆蓋查詢表單提交與摘要複製
+    // ==========================================
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const applyType = document.getElementById("apply-type").value;
+      const district = document.getElementById("district").value;
+      const estate = document.getElementById("estate").value.trim();
+      const preferredPlan = document.getElementById("preferred-plan").value;
+      const customerName = document.getElementById("customer-name").value.trim();
+      const remarks = document.getElementById("remarks").value.trim();
+
+      const summaryLines = [
+        `🎄【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】12月聖誕報價查詢`,
+        `• 申請類型：${applyType}`,
+        `• 地區屋苑：${district} - ${estate}`,
+        `• 心水計劃：${preferredPlan}`,
+        `• 聯絡稱呼：${customerName}`,
+        remarks ? `• 備註時間：${remarks}` : null
+      ].filter(Boolean);
+
+      const fullMessage = summaryLines.join("\n");
+      const resultBox = document.getElementById("form-result-box");
+      const summaryEl = document.getElementById("form-summary-text");
+      const retryBtn = document.getElementById("retry-wa-btn");
+
+      summaryEl.textContent = fullMessage;
+      resultBox.classList.remove("hidden");
+
+      lastGeneratedWhatsAppUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(fullMessage)}`;
+      retryBtn.onclick = () => window.open(lastGeneratedWhatsAppUrl, "_blank", "noopener,noreferrer");
+
+      window.open(lastGeneratedWhatsAppUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById("form-summary-text").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const feedback = document.getElementById("copy-feedback");
+        feedback.classList.remove("hidden");
+        setTimeout(() => feedback.classList.add("hidden"), 2500);
+      } catch (err) {
+        console.error("複製失敗", err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // FAQ 折疊展開控制
+    // ==========================================
+    function toggleFaq(buttonEl) {
+      const content = buttonEl.nextElementSibling;
+      const icon = buttonEl.querySelector(".faq-icon");
+      const isHidden = content.classList.contains("hidden");
+
+      if (isHidden) {
+        content.classList.remove("hidden");
+        icon.textContent = "−";
+      } else {
+        content.classList.add("hidden");
+        icon.textContent = "+";
+      }
+    }
+
+    // ==========================================
+    // 12月聖誕飄雪 Canvas 特效與開關
+    // ==========================================
+    let snowActive = true;
+    let snowAnimationId = null;
+
+    function initSnowfall() {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakeCount = Math.min(75, Math.floor(width / 18));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1.2,
+        speedY: Math.random() * 0.9 + 0.35,
+        speedX: (Math.random() - 0.5) * 0.45,
+        opacity: Math.random() * 0.55 + 0.25,
+        isGold: Math.random() > 0.78
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        if (snowActive) {
+          for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = f.isGold
+              ? `rgba(251, 191, 36, ${f.opacity})`
+              : `rgba(255, 255, 255, ${f.opacity})`;
+            ctx.fill();
+
+            f.y += f.speedY;
+            f.x += f.speedX;
+
+            if (f.y > height + 5) {
+              f.y = -5;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 5) f.x = -5;
+            if (f.x < -5) f.x = width + 5;
+          }
+        }
+        snowAnimationId = requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    function toggleSnow() {
+      snowActive = !snowActive;
+      const label = document.getElementById("snow-toggle-text");
+      const canvas = document.getElementById("snow-canvas");
+      if (label) {
+        label.textContent = snowActive ? "❄️ 飄雪：開" : "❄️ 飄雪：關";
+      }
+      if (canvas) {
+        canvas.style.display = snowActive ? "block" : "none";
+      }
+    }
+
+    // 頁面載入後初始化
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPlans();
+      updateRecommender("medium");
+      initSnowfall();
+    });
+  </script>
+</body>
+</html>
