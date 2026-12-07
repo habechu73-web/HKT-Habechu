@@ -634,29 +634,30 @@
       {
         id: "1000m-voucher-24m",
         speed: "⭐1000M 光纖入屋",
-        name: "24個月 · 🎁$3,000 手機及智能家電電子現金券",
+        name: "24個月 · 💰一筆過：$4,988",
         price: "82.8",
         pricePrefix: "平均月費 $",
         priceSuffix: "‼",
-        contract: "💰一筆過：$4,988 (扣除$3,000現金券後，平均月費$82.8‼)",
+        contract: "24 個月合約💰一筆過：$4,988 (扣除$3,000現金券後，平均月費$82.8‼)",
         popular: false,
         tag: "🎁 送$3,000電子現金券",
         perks: [
           "1000Mbps 下載 / 1000Mbps 上載",
           "HKT 家居電話服務",
           "Now TV app探索組合",
-          "豁免安裝費"
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
         ],
         extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
       },
       {
         id: "2500m-voucher-24m",
         speed: "⭐2500M 超級光纖",
-        name: "24個月 · 🎁$3,000 手機及智能家電電子現金券",
+        name: "24個月 · 💰一筆過：$5,988",
         price: "124.5",
         pricePrefix: "平均月費 $",
         priceSuffix: "‼",
-        contract: "💰一筆過：$5,988 (扣除$3,000現金券後，平均月費$124.5‼)",
+        contract: "24 個月合約",
         popular: true,
         tag: "🎁 送$3,000券 + 免費Wi-Fi 7",
         perks: [
@@ -665,7 +666,8 @@
           "Router Wi-Fi7",
           "Now TV app探索組合",
           "HKT 家居電話服務",
-          "豁免最高$980安裝費"
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
         ],
         extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
       },
@@ -803,7 +805,7 @@
                 <span class="text-4xl font-black tracking-tight">${plan.price}</span>
                 <span class="text-xs ${subTextColor}">${plan.priceSuffix || "/月"}</span>
               </div>
-              <div class="mt-2 text-xs font-semibold ${subTextColor}">${plan.contract} · 新登記安裝及轉台適用</div>
+              <div class="mt-2 text-xs font-semibold ${subTextColor}">${plan.contract}</div>
 
               <ul class="mt-5 space-y-2.5">
                 ${perksHtml}
