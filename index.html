@@ -237,7 +237,7 @@
             <div class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-full bg-amber-100 text-[#D97706] border border-amber-200 flex items-center justify-center font-bold shrink-0">✓</div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm">全程免費查線，絕無強迫消費</h4>
+                <h4 class="font-bold text-slate-900 text-sm">全程免費查覆蓋，絕無強迫消費</h4>
                 <p class="text-xs text-slate-500 mt-0.5">先為你核對地址覆蓋及列明所有月費細則，滿意先至落實申請。</p>
               </div>
             </div>
@@ -259,7 +259,7 @@
               <!-- 申請類型 (僅限新登記及轉台) -->
               <div>
                 <label for="apply-type" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">申請類型 *</label>
-                <select id="apply-type" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <select id="apply-type" onchange="toggleSwitchProviderFields()" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
                   <option value="新登記安裝">新登記安裝</option>
                   <option value="由其他供應商轉台">由其他供應商轉台</option>
                 </select>
@@ -298,6 +298,30 @@
               </div>
             </div>
 
+            <!-- 轉台專屬欄位：現有供應商及現時月費 (選擇「由其他供應商轉台」時顯示) -->
+            <div id="switch-provider-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div>
+                <label for="current-provider" class="block text-xs font-bold text-[#991B1B] mb-1.5">現有寬頻供應商 *</label>
+                <select id="current-provider" class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="">-- 請選擇現有供應商 --</option>
+                  <option value="HKBN 香港寬頻">HKBN 香港寬頻</option>
+                  <option value="HGC 環球全域電訊">HGC 環球全域電訊</option>
+                  <option value="SmarTone 數碼通">SmarTone 數碼通</option>
+                  <option value="CMHK 中移動">CMHK 中移動</option>
+                  <option value="3 HK">3 HK</option>
+                </select>
+              </div>
+              <div>
+                <label for="current-fee" class="block text-xs font-bold text-[#991B1B] mb-1.5">現時月費 (HK$) *</label>
+                <input
+                  type="text"
+                  id="current-fee"
+                  placeholder="例如：$149 / 不確定"
+                  class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+              </div>
+            </div>
+
             <!-- 屋苑/大廈名稱 -->
             <div>
               <label for="estate" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">屋苑 / 大廈名稱及座數 (方便精準查線) *</label>
@@ -315,11 +339,11 @@
               <div>
                 <label for="preferred-plan" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水聖誕寬頻計劃</label>
                 <select id="preferred-plan" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                  <option value="1000M 光纖入門版 ($108/月起)">1000M 光纖入門版 ($108/月起)</option>
-                  <option value="2500M 皇牌之選 ($148/月起)">2500M 皇牌之選 ($148/月起)</option>
-                  <option value="5G 家居寬頻服務(✨指定地址) - Wifi 6 Router ($108/月)">5G 家居寬頻服務(✨指定地址) - Wifi 6 Router ($108/月)</option>
-                  <option value="5G 家居寬頻服務(✨指定地址) - Wifi 7 Router ($168/月)">5G 家居寬頻服務(✨指定地址) - Wifi 7 Router ($168/月)</option>
-                  <option value="未決定，請專員按地址推薦最抵計劃">未決定，請專員按地址推薦最抵計劃</option>
+                  <option value="1000M ">1000M 光纖寬頻</option>
+                  <option value="2500M ">2500M 光纖超級寬頻</option>
+                  <option value="5G 家居寬頻服務 - Wifi 6 Router ">5G 家居寬頻服務 - Wifi 6 Router</option>
+                  <option value="5G 家居寬頻服務 - Wifi 7 Router ">5G 家居寬頻服務 - Wifi 7 Router</option>
+                  <option value="未決定，請專員按地址推薦計劃">未決定，請專員按地址推薦合適計劃</option>
                 </select>
               </div>
 
@@ -839,10 +863,29 @@
     // ==========================================
     // 十八區覆蓋查詢表單提交與摘要複製
     // ==========================================
+    function toggleSwitchProviderFields() {
+      const applyType = document.getElementById("apply-type").value;
+      const switchFields = document.getElementById("switch-provider-fields");
+      const providerSelect = document.getElementById("current-provider");
+      const feeInput = document.getElementById("current-fee");
+
+      if (applyType === "由其他供應商轉台") {
+        switchFields.classList.remove("hidden");
+        providerSelect.required = true;
+        feeInput.required = true;
+      } else {
+        switchFields.classList.add("hidden");
+        providerSelect.required = false;
+        feeInput.required = false;
+      }
+    }
+
     function handleFormSubmit(event) {
       event.preventDefault();
 
       const applyType = document.getElementById("apply-type").value;
+      const currentProvider = document.getElementById("current-provider").value;
+      const currentFee = document.getElementById("current-fee").value.trim();
       const district = document.getElementById("district").value;
       const estate = document.getElementById("estate").value.trim();
       const preferredPlan = document.getElementById("preferred-plan").value;
@@ -852,6 +895,8 @@
       const summaryLines = [
         `🎄【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】12月聖誕報價查詢`,
         `• 申請類型：${applyType}`,
+        applyType === "由其他供應商轉台" ? `• 現有供應商：${currentProvider}` : null,
+        applyType === "由其他供應商轉台" ? `• 現時月費：${currentFee}` : null,
         `• 地區屋苑：${district} - ${estate}`,
         `• 心水計劃：${preferredPlan}`,
         `• 聯絡稱呼：${customerName}`,
