@@ -176,7 +176,7 @@
     </div>
 
     <!-- 統一計劃卡片網格 (由 JS 動態渲染) -->
-    <div id="plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+    <div id="plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
       <!-- 卡片內容由 JS 自動注入 -->
     </div>
 
@@ -339,10 +339,12 @@
               <div>
                 <label for="preferred-plan" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水聖誕寬頻計劃</label>
                 <select id="preferred-plan" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                  <option value="1000M ">1000M 光纖寬頻</option>
-                  <option value="2500M ">2500M 光纖超級寬頻</option>
-                  <option value="5G 家居寬頻服務 - Wifi 6 Router ">5G 家居寬頻服務 - Wifi 6 Router</option>
-                  <option value="5G 家居寬頻服務 - Wifi 7 Router ">5G 家居寬頻服務 - Wifi 7 Router</option>
+                  <option value="1000M 光纖入門版 ($108/月)">1000M 光纖寬頻 ($108/月)</option>
+                  <option value="2500M 皇牌之選 ($148/月)">2500M 光纖超級寬頻 ($148/月)</option>
+                  <option value="⭐1000M 光纖入屋 (24個月) - 一筆過：$4,988 (平均月費$82.8)">⭐1000M 光纖入屋 (24個月) - 一筆過$4,988 ($3,000現金券)</option>
+                  <option value="⭐2500M 超級光纖 (24個月) - 一筆過：$5,988 (平均月費$124.5)">⭐2500M 超級光纖 (24個月) - 一筆過$5,988 ($3,000現金券)</option>
+                  <option value="5G 家居寬頻服務 - Wifi 6 Router ($108/月)">5G 家居寬頻服務 - Wifi 6 Router ($108/月)</option>
+                  <option value="5G 家居寬頻服務 - Wifi 7 Router ($168/月)">5G 家居寬頻服務 - Wifi 7 Router ($168/月)</option>
                   <option value="未決定，請專員按地址推薦計劃">未決定，請專員按地址推薦合適計劃</option>
                 </select>
               </div>
@@ -606,7 +608,8 @@
         tag: "❄️ 光纖入門 · 高性價比",
         perks: [
           "1000Mbps 下載 / 1000Mbps 上載",
-          "獨立光纖入屋穩定低延遲",
+          "Now TV app探索組合",
+          "Router Wifi 6",
           "豁免最高$980安裝費"
         ],
         extraNote: ""
@@ -621,11 +624,50 @@
         tag: "🎄 人氣首選 · 最多家庭選用",
         perks: [
           "2500Mbps 下載 / 2500Mbps 上載",
-          "F5G-A 超級寬頻極速體驗",
+          "F5G-A 超級寬頻",
+          "Now TV app探索組合",
           "Netvigator Shield 防毒服務",
           "豁免最高$980安裝費"
         ],
         extraNote: ""
+      },
+      {
+        id: "1000m-voucher-24m",
+        speed: "⭐1000M 光纖入屋",
+        name: "24個月 · 🎁$3,000 手機及智能家電電子現金券",
+        price: "82.8",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "💰一筆過：$4,988 (扣除$3,000現金券後，平均月費$82.8‼)",
+        popular: false,
+        tag: "🎁 送$3,000電子現金券",
+        perks: [
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "HKT 家居電話服務",
+          "Now TV app探索組合",
+          "豁免安裝費"
+        ],
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
+      },
+      {
+        id: "2500m-voucher-24m",
+        speed: "⭐2500M 超級光纖",
+        name: "24個月 · 🎁$3,000 手機及智能家電電子現金券",
+        price: "124.5",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "💰一筆過：$5,988 (扣除$3,000現金券後，平均月費$124.5‼)",
+        popular: true,
+        tag: "🎁 送$3,000券 + 免費Wi-Fi 7",
+        perks: [
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻",
+          "Router Wi-Fi7",
+          "Now TV app探索組合",
+          "HKT 家居電話服務",
+          "豁免最高$980安裝費"
+        ],
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
       },
       {
         id: "5g-108-xmas",
@@ -650,7 +692,7 @@
         name: "5G 家居寬頻服務(✨指定地址)",
         price: "168",
         contract: "36個月合約",
-        popular: false,
+        popular: true,
         tag: "🚀 5G 旗艦 · 配 Wi-Fi 7",
         perks: [
           "Wifi 7 Router",
@@ -757,9 +799,9 @@
               <div class="text-sm font-bold mt-1.5 ${isPop ? "text-amber-300" : "text-[#B91C1C]"}">${plan.name}</div>
 
               <div class="mt-5 pb-5 border-b ${dividerColor} flex items-baseline gap-1">
-                <span class="text-sm font-bold ${subTextColor}">月費 $</span>
+                <span class="text-sm font-bold ${subTextColor}">${plan.pricePrefix || "月費 $"}</span>
                 <span class="text-4xl font-black tracking-tight">${plan.price}</span>
-                <span class="text-xs ${subTextColor}">/月</span>
+                <span class="text-xs ${subTextColor}">${plan.priceSuffix || "/月"}</span>
               </div>
               <div class="mt-2 text-xs font-semibold ${subTextColor}">${plan.contract} · 新登記安裝及轉台適用</div>
 
@@ -803,8 +845,9 @@
         btn.addEventListener("click", () => {
           const plan = PLANS_DATA.find((p) => p.id === btn.dataset.planId);
           if (!plan) return;
-          const routerInfo = plan.perks[0] ? ` (${plan.perks[0]})` : "";
-          const msg = `你好！我想向【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】查詢 12 月聖誕優惠：【${plan.name}${routerInfo} - 月費$${plan.price} / ${plan.contract}】嘅新登記／轉台及指定地址覆蓋。`;
+          const routerInfo = plan.perks[0] ? ` (${plan.perks[0].replace(/&lt;/g, "<").replace(/&gt;/g, ">")})` : "";
+          const priceDetail = plan.pricePrefix ? `${plan.contract}` : `月費$${plan.price} / ${plan.contract}`;
+          const msg = `你好！我想向【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】查詢 12 月聖誕優惠：【${plan.speed} ${plan.name}${routerInfo} - ${priceDetail}】嘅新登記／轉台及指定地址覆蓋。`;
           openWhatsAppWithText(msg);
         });
       });
