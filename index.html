@@ -242,6 +242,22 @@
               </div>
             </div>
           </div>
+
+          <!-- 特別優惠價指定地址名單 -->
+          <div class="bg-gradient-to-br from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-5 sm:p-6 border-2 border-amber-400/80 shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-full bg-amber-400 text-[#0F3D2E]">
+                🎁 特別優惠價指定地址
+              </span>
+              <span class="text-[11px] text-amber-200 font-semibold">點擊地址自動填入表單</span>
+            </div>
+            <p class="text-xs text-amber-50/90 leading-relaxed mb-3.5">
+              以下新入伙居屋、公屋及簡約公屋地址專享 <strong class="text-amber-300">12 月聖誕特別優惠價</strong>，歡迎點擊直接查詢：
+            </p>
+            <div id="special-estates-list" class="flex flex-wrap gap-1.5">
+              <!-- 由 JS 渲染特別優惠地址標籤 -->
+            </div>
+          </div>
         </div>
 
         <!-- 右側表單卡片 -->
@@ -431,11 +447,11 @@
                 </button>
                 <button type="button" data-tier="heavy" onclick="updateRecommender('heavy')" class="rec-btn text-left p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition-all cursor-pointer">
                   <div class="font-black text-[#0F3D2E] text-sm">📶 唐樓 / 村屋 / 免拉線首選</div>
-                  <div class="text-xs text-slate-500 mt-1">指定地址無需安裝即插即用，配備 Wi-Fi 6 Router</div>
+                  <div class="text-xs text-slate-500 mt-1">指定地址即插即用，配備 Wi-Fi 6 Router</div>
                 </button>
                 <button type="button" data-tier="ultra" onclick="updateRecommender('ultra')" class="rec-btn text-left p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition-all cursor-pointer">
-                  <div class="font-black text-[#0F3D2E] text-sm">🚀 5G 極速多裝置家庭</div>
-                  <div class="text-xs text-slate-500 mt-1">指定地址免安裝即插即用，升級配備 Wi-Fi 7 Router</div>
+                  <div class="font-black text-[#0F3D2E] text-sm">📶 唐樓 / 村屋 / 免拉線首選</div>
+                  <div class="text-xs text-slate-500 mt-1">指定地址即插即用，升級配備 Wi-Fi 7 Router</div>
                 </button>
               </div>
             </div>
@@ -593,6 +609,28 @@
       whatsappNumber: "85254359788", // 已設定為你的 852 WhatsApp 電話號碼
       defaultWhatsAppMessage: "你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月聖誕節光纖寬頻／5G 家居寬頻新登記或轉台優惠。"
     };
+
+    // 特別優惠價指定地址列表（附對應香港十八區以便一鍵自動填入）
+    const SPECIAL_OFFER_ESTATES = [
+      { name: "彩石邨", district: "觀塘區" },
+      { name: "世運路簡約公屋", district: "九龍城區" },
+      { name: "樂嶺軒", district: "北區" },
+      { name: "宏緻苑", district: "觀塘區" },
+      { name: "朗天苑", district: "元朗區" },
+      { name: "滿田邨", district: "屯門區" },
+      { name: "世運道簡約公屋第二期", district: "九龍城區" },
+      { name: "錦柏苑", district: "馬鞍山 / 沙田區" },
+      { name: "裕興苑", district: "東涌 / 離島區" },
+      { name: "常安街簡約公屋", district: "東區" },
+      { name: "雋東邨", district: "東涌 / 離島區" },
+      { name: "啟盈苑", district: "九龍城區" },
+      { name: "鳳凰嶺邨", district: "北區" },
+      { name: "曉茵邨", district: "元朗區" },
+      { name: "屯門欣寶路簡約公屋", district: "屯門區" },
+      { name: "屯門青發街簡約公屋", district: "屯門區" },
+      { name: "恆光街簡約公屋", district: "沙田區" },
+      { name: "盛緻苑", district: "觀塘區" }
+    ];
 
     // 統一寬頻計劃數據庫（無私人住宅/公屋分類，無續約字眼，包含 5G 家居寬頻計劃）
     const PLANS_DATA = [
@@ -906,6 +944,54 @@
     // ==========================================
     // 十八區覆蓋查詢表單提交與摘要複製
     // ==========================================
+    function renderSpecialEstates() {
+      const container = document.getElementById("special-estates-list");
+      if (!container) return;
+
+      container.innerHTML = SPECIAL_OFFER_ESTATES.map(
+        (item, idx) => `
+          <button
+            type="button"
+            data-estate-idx="${idx}"
+            class="special-estate-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white/12 hover:bg-amber-400 hover:text-[#0F3D2E] text-amber-50 border border-amber-300/35 transition-all cursor-pointer"
+          >
+            ✨ ${item.name}
+          </button>
+        `
+      ).join("");
+
+      document.querySelectorAll(".special-estate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = SPECIAL_OFFER_ESTATES[Number(btn.dataset.estateIdx)];
+          if (!item) return;
+
+          const estateInput = document.getElementById("estate");
+          const districtSelect = document.getElementById("district");
+          const applyTypeSelect = document.getElementById("apply-type");
+
+          if (applyTypeSelect) {
+            applyTypeSelect.value = "新登記安裝";
+            toggleSwitchProviderFields();
+          }
+
+          if (estateInput) {
+            estateInput.value = `${item.name}（特別優惠價地址）`;
+            estateInput.focus();
+          }
+
+          if (districtSelect) {
+            for (let i = 0; i < districtSelect.options.length; i++) {
+              const optVal = districtSelect.options[i].value;
+              if (optVal && item.district.includes(optVal)) {
+                districtSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+        });
+      });
+    }
+
     function toggleSwitchProviderFields() {
       const applyType = document.getElementById("apply-type").value;
       const switchFields = document.getElementById("switch-provider-fields");
@@ -1069,6 +1155,7 @@
     // 頁面載入後初始化
     window.addEventListener("DOMContentLoaded", () => {
       renderPlans();
+      renderSpecialEstates();
       updateRecommender("medium");
       initSnowfall();
     });
