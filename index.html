@@ -82,86 +82,49 @@
             <p class="text-amber-300 text-xs font-bold tracking-wider truncate">HKT網上行網上銷售部門</p>
           </div>
         </a>
+      </div>
+    </div>
+  </header>
 
-        <!-- 桌面版獨立分頁導航連結 -->
-        <nav class="hidden lg:flex items-center gap-2 bg-black/25 p-1.5 rounded-2xl border border-amber-300/25">
+  <!-- 醒目大型服務分頁導覽列（緊貼頂部導航下方，一眼清晰可見三大獨立服務） -->
+  <div id="service-selector-bar" class="bg-gradient-to-r from-[#FFF8EB] via-[#FFFDF9] to-[#FEF2F2] border-b-2 border-amber-300/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div class="text-xs sm:text-sm font-black text-[#0F3D2E] flex items-center gap-1.5 shrink-0">
+          <span>✨ 選擇服務專區：</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-auto flex-1 max-w-3xl">
           <button
             type="button"
             data-tab="broadband"
             onclick="switchServiceTab('broadband')"
-            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
+            class="service-tab-btn py-2.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 text-[#0F3D2E] border-2 border-[#0F3D2E] shadow-md flex items-center justify-center gap-1.5"
           >
-            🎄 網上行家居寬頻
+            <span>🎄</span>
+            <span>網上行寬頻</span>
           </button>
           <button
             type="button"
             data-tab="nowtv"
             onclick="switchServiceTab('nowtv')"
-            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-amber-50/90 hover:text-amber-300 hover:bg-white/10"
+            class="service-tab-btn py-2.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] border-2 border-amber-300 hover:border-[#B91C1C] hover:bg-red-50 shadow-sm flex items-center justify-center gap-1.5"
           >
-            📺 Now TV 收費電視
+            <span>📺</span>
+            <span>Now TV 電視</span>
           </button>
           <button
             type="button"
             data-tab="csl"
             onclick="switchServiceTab('csl')"
-            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-amber-50/90 hover:text-amber-300 hover:bg-white/10"
+            class="service-tab-btn py-2.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] border-2 border-amber-300 hover:border-[#0F3D2E] hover:bg-emerald-50 shadow-sm flex items-center justify-center gap-1.5"
           >
-            📱 csl 5G 流動通訊
-          </button>
-        </nav>
-
-        <!-- 右側功能按鈕：飄雪開關 + WhatsApp 查詢 -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            id="snow-toggle-btn"
-            type="button"
-            onclick="toggleSnow()"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/30 transition-all cursor-pointer flex items-center gap-1.5"
-            aria-label="切換背景飄雪特效"
-          >
-            <span id="snow-toggle-text">❄️ 飄雪：開</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openDefaultWhatsApp()"
-            class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-md transition-all cursor-pointer flex items-center gap-1.5"
-          >
-            <span>🎅 WhatsApp 查詢</span>
+            <span>📱</span>
+            <span>csl 上台</span>
           </button>
         </div>
       </div>
-
-      <!-- 手機／平板版獨立分頁切換欄 -->
-      <div class="flex lg:hidden items-center gap-1.5 pb-3 overflow-x-auto">
-        <button
-          type="button"
-          data-tab="broadband"
-          onclick="switchServiceTab('broadband')"
-          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
-        >
-          🎄 網上行寬頻
-        </button>
-        <button
-          type="button"
-          data-tab="nowtv"
-          onclick="switchServiceTab('nowtv')"
-          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white/10 text-amber-50/90 hover:bg-white/20"
-        >
-          📺 Now TV
-        </button>
-        <button
-          type="button"
-          data-tab="csl"
-          onclick="switchServiceTab('csl')"
-          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white/10 text-amber-50/90 hover:bg-white/20"
-        >
-          📱 csl 5G
-        </button>
-      </div>
     </div>
-  </header>
+  </div>
 
   <!-- ========================================================= -->
   <!-- 獨立分頁視圖 1：網上行家居寬頻（維持原本所有內容完全不變） -->
@@ -810,13 +773,13 @@
         </h1>
 
         <p class="mt-6 text-base sm:text-lg text-amber-50/90 max-w-2xl mx-auto leading-relaxed">
-          經網上銷售部門辦理 <strong class="text-amber-300">csl 5G 攜號轉台或新號碼上台</strong>，可享聖誕特惠月費、免行政費及高達數千元旗艦手機折扣！
+          經網上銷售部門辦理 <strong class="text-amber-300">csl 攜號轉台或新號碼上台</strong>，可享聖誕特惠月費、免行政費！
         </p>
 
         <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             type="button"
-            onclick="openDefaultWhatsApp('你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月 csl 5G 流動通訊上台／轉台聖誕優惠。')"
+            onclick="openDefaultWhatsApp('你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月 csl 流動通訊上台／轉台聖誕優惠。')"
             class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-xl shadow-black/25 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
           >
             <span>📱 立即 WhatsApp 查詢 csl 5G 優惠</span>
@@ -933,7 +896,7 @@
             </div>
           </div>
           <p class="text-sm text-amber-100/80 leading-relaxed pt-1">
-            HKT 網上銷售部門專人一對一跟進，提供光纖寬頻、5G 家居寬頻及 Now TV 聖誕精選優惠。<br />
+            HKT 網上銷售部門專人一對一跟進，提供光纖寬頻、5G 家居寬頻及 Now TV、csl 聖誕精選優惠。<br />
             
           </p>
         </div>
@@ -1493,13 +1456,9 @@
       // 更新所有分頁按鈕高亮狀態
       document.querySelectorAll(".service-tab-btn").forEach((btn) => {
         if (btn.dataset.tab === tabName) {
-          btn.className = btn.className
-            .replace(/bg-white\/10|text-amber-50\/90|hover:text-amber-300|hover:bg-white\/10|hover:bg-white\/20|font-bold/g, "")
-            .trim() + " bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] font-black shadow-sm";
+          btn.className = "service-tab-btn py-2.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 text-[#0F3D2E] border-2 border-[#0F3D2E] shadow-md flex items-center justify-center gap-1.5 scale-[1.02]";
         } else {
-          btn.className = btn.className
-            .replace(/bg-gradient-to-r|from-amber-300|to-amber-400|text-\[#0F3D2E\]|font-black|shadow-sm/g, "")
-            .trim() + " bg-white/10 text-amber-50/90 hover:text-amber-300 hover:bg-white/20 font-bold";
+          btn.className = "service-tab-btn py-2.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] border-2 border-amber-300 hover:border-[#B91C1C] hover:bg-red-50 shadow-sm flex items-center justify-center gap-1.5";
         }
       });
 
