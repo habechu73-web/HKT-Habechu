@@ -82,6 +82,35 @@
             <p class="text-amber-300 text-xs font-bold tracking-wider truncate">HKT網上行網上銷售部門</p>
           </div>
         </a>
+
+        <!-- 桌面版導航連結（還原原本快捷項目） -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-amber-50/90">
+          <button type="button" onclick="switchServiceTab('broadband', 'plans')" class="hover:text-amber-300 transition-colors cursor-pointer">🎁 聖誕精選計劃</button>
+          <button type="button" onclick="switchServiceTab('broadband', 'coverage-form')" class="hover:text-amber-300 transition-colors cursor-pointer">📍 十八區覆蓋查詢</button>
+          <button type="button" onclick="switchServiceTab('broadband', 'recommender')" class="hover:text-amber-300 transition-colors cursor-pointer">⚡ 速度配對器</button>
+          <button type="button" onclick="switchServiceTab('broadband', 'faq')" class="hover:text-amber-300 transition-colors cursor-pointer">❓ 常見問題</button>
+        </nav>
+
+        <!-- 右側聖誕飄雪開關 + WhatsApp 立即查詢按鈕 -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            id="snow-toggle-btn"
+            type="button"
+            onclick="toggleSnow()"
+            title="切換聖誕飄雪特效"
+            class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/30 transition-colors cursor-pointer"
+          >
+            <span id="snow-toggle-text">❄️ 飄雪：開</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openDefaultWhatsApp()"
+            class="px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-md shadow-amber-950/30 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center gap-1.5"
+          >
+            <span>🎅 WhatsApp 查詢</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
