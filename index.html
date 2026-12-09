@@ -68,7 +68,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
         <!-- 品牌 Logo 與部門名稱 -->
-        <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <a href="#top" onclick="switchServiceTab('broadband')" class="flex items-center gap-3 group min-w-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] border border-amber-300/60 flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
             🎄
           </div>
@@ -83,12 +83,32 @@
           </div>
         </a>
 
-        <!-- 桌面版導航連結 -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-amber-50/90">
-          <a href="#plans" class="hover:text-amber-300 transition-colors">🎁 聖誕精選計劃</a>
-          <a href="#coverage-form" class="hover:text-amber-300 transition-colors">📍 十八區覆蓋查詢</a>
-          <a href="#recommender" class="hover:text-amber-300 transition-colors">⚡ 速度配對器</a>
-          <a href="#faq" class="hover:text-amber-300 transition-colors">❓ 常見問題</a>
+        <!-- 桌面版獨立分頁導航連結 -->
+        <nav class="hidden lg:flex items-center gap-2 bg-black/25 p-1.5 rounded-2xl border border-amber-300/25">
+          <button
+            type="button"
+            data-tab="broadband"
+            onclick="switchServiceTab('broadband')"
+            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
+          >
+            🎄 網上行家居寬頻
+          </button>
+          <button
+            type="button"
+            data-tab="nowtv"
+            onclick="switchServiceTab('nowtv')"
+            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-amber-50/90 hover:text-amber-300 hover:bg-white/10"
+          >
+            📺 Now TV 收費電視
+          </button>
+          <button
+            type="button"
+            data-tab="csl"
+            onclick="switchServiceTab('csl')"
+            class="service-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-amber-50/90 hover:text-amber-300 hover:bg-white/10"
+          >
+            📱 csl 5G 流動通訊
+          </button>
         </nav>
 
         <!-- 右側功能按鈕：飄雪開關 + WhatsApp 查詢 -->
@@ -112,8 +132,41 @@
           </button>
         </div>
       </div>
+
+      <!-- 手機／平板版獨立分頁切換欄 -->
+      <div class="flex lg:hidden items-center gap-1.5 pb-3 overflow-x-auto">
+        <button
+          type="button"
+          data-tab="broadband"
+          onclick="switchServiceTab('broadband')"
+          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-black transition-all cursor-pointer bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
+        >
+          🎄 網上行寬頻
+        </button>
+        <button
+          type="button"
+          data-tab="nowtv"
+          onclick="switchServiceTab('nowtv')"
+          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white/10 text-amber-50/90 hover:bg-white/20"
+        >
+          📺 Now TV
+        </button>
+        <button
+          type="button"
+          data-tab="csl"
+          onclick="switchServiceTab('csl')"
+          class="service-tab-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white/10 text-amber-50/90 hover:bg-white/20"
+        >
+          📱 csl 5G
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- ========================================================= -->
+  <!-- 獨立分頁視圖 1：網上行家居寬頻（維持原本所有內容完全不變） -->
+  <!-- ========================================================= -->
+  <main id="view-broadband" class="service-view">
 
   <!-- 2. 12月聖誕節主視覺橫幅 (Festive Hero Section) -->
   <section id="top" class="relative overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white py-16 sm:py-24 border-b-4 border-amber-400/60">
@@ -210,10 +263,10 @@
       </div>
       <button
         type="button"
-        onclick="openDefaultWhatsApp('你好！我想查詢【HKT 家居寬頻萬事屋｜網上銷售部門】12月聖誕光纖計劃及 Now TV 加配組合詳情。')"
+        onclick="switchServiceTab('nowtv')"
         class="w-full md:w-auto px-5 py-3 rounded-xl bg-[#0F3D2E] hover:bg-[#14532D] text-amber-300 font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
       >
-        查詢加配組合詳情 →
+        切換至 Now TV 專屬頁面 →
       </button>
     </div>
   </section>
@@ -601,6 +654,268 @@
     </div>
   </section>
 
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 獨立分頁視圖 2：Now TV 收費電視專屬頁面 -->
+  <!-- ========================================================= -->
+  <main id="view-nowtv" class="service-view hidden">
+    <!-- Now TV 專屬頂部橫幅 -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#0F3D2E] text-white py-16 sm:py-24 border-b-4 border-amber-400/60">
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-black/25 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-6 backdrop-blur-sm">
+          <span>📺 HKT 家居寬頻萬事屋｜網上銷售部門</span>
+          <span class="text-amber-400">•</span>
+          <span class="text-white">Now TV 聖誕娛樂體育盛典</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
+          Now TV 聖誕精選娛樂與體育組合
+          <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-200">
+            英超西甲直播 · 亞洲歐美電影劇集一網打盡
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-amber-50/90 max-w-2xl mx-auto leading-relaxed">
+          無論獨立申請 Now TV 機頂盒／Now TV App，或配合網上行光纖寬頻一併登記，均可享 <strong class="text-amber-300">12 月聖誕限定折扣月費</strong>！
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onclick="openDefaultWhatsApp('你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月 Now TV 聖誕精選娛樂及體育組合優惠。')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-xl shadow-black/25 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>📺 立即 WhatsApp 查詢 Now TV 優惠</span>
+          </button>
+          <a
+            href="#nowtv-form"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-white/10 hover:bg-white/20 text-white border border-amber-300/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2"
+          >
+            <span>📝 填寫 Now TV 專屬報價表</span>
+          </a>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-amber-300 font-black text-xl sm:text-2xl">⚽ 頂級體壇盛事</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">英超、西甲、歐聯、F1 及網球大滿貫</div>
+          </div>
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-emerald-300 font-black text-xl sm:text-2xl">🎬 皇牌影視庫</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">HBO、亞洲劇集、爆谷台及兒童益智頻道</div>
+          </div>
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-rose-200 font-black text-xl sm:text-2xl">📱 電視手機同步睇</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">支援智能電視 App 及手機平板隨時點播</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Now TV 精選組合卡片區 -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#991B1B] bg-red-100 border border-red-200 px-3.5 py-1 rounded-full">
+          📺 Now TV 聖誕精選組合 · 獨立申請或寬頻加配均適用
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">選擇適合你屋企嘅 Now TV 娛樂及體育組合</h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+          以下為 12 月聖誕精選組合參考，實際月費及優惠禮品將按你選購之組合及是否配合網上行寬頻而定。
+        </p>
+      </div>
+
+      <div id="nowtv-plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- 由 JS 渲染 Now TV 計劃卡片 -->
+      </div>
+    </section>
+
+    <!-- Now TV 專屬查詢表單 -->
+    <section id="nowtv-form" class="py-16 sm:py-20 bg-gradient-to-b from-[#F5EFE6]/70 to-[#FFFDF9] border-t border-amber-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border-2 border-amber-200/90 p-6 sm:p-9">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-4 mb-6">
+            <div>
+              <h3 class="text-xl font-black text-[#0F3D2E]">📺 Now TV 聖誕組合專屬報價查詢表</h3>
+              <p class="text-xs text-slate-500 mt-0.5">填妥後一鍵發送至 WhatsApp，專人為你配對最抵組合</p>
+            </div>
+            <span class="text-2xl">🎬</span>
+          </div>
+
+          <form onsubmit="handleNowTvFormSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nowtv-plan-select" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水 Now TV 組合 *</label>
+                <select id="nowtv-plan-select" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="Now 精選娛樂組合 ($98/月起)">Now 精選娛樂組合 ($98/月起)</option>
+                  <option value="Now 超級體育組合 ($238/月起)">Now 超級體育組合 ($238/月起)</option>
+                  <option value="Now 全方位全包娛樂體育組合 ($298/月起)">Now 全方位全包娛樂體育組合 ($298/月起)</option>
+                  <option value="未決定，想查詢配合網上行寬頻優惠價">未決定，想查詢配合網上行寬頻優惠價</option>
+                </select>
+              </div>
+              <div>
+                <label for="nowtv-customer-type" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">現有服務狀況 *</label>
+                <select id="nowtv-customer-type" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="現有網上行寬頻客戶加配 Now TV">現有網上行寬頻客戶加配 Now TV</option>
+                  <option value="獨立申請 Now TV（無需寬頻）">獨立申請 Now TV（無需寬頻）</option>
+                  <option value="計劃連同網上行寬頻一併新登記／轉台">計劃連同網上行寬頻一併新登記／轉台</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nowtv-name" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">聯絡稱呼 *</label>
+                <input type="text" id="nowtv-name" required placeholder="例如：陳先生 / 李小姐" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="nowtv-remarks" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">想睇嘅賽事／頻道或備註 (選填)</label>
+                <input type="text" id="nowtv-remarks" placeholder="例如：想睇英超及歐聯 / 需要機頂盒" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] hover:from-[#991B1B] hover:to-[#651515] text-white font-black text-base shadow-lg shadow-red-900/20 border border-amber-300/40 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2">
+              <span>📺 一鍵傳送 Now TV 查詢至 WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 獨立分頁視圖 3：csl 5G 流動通訊專屬頁面 -->
+  <!-- ========================================================= -->
+  <main id="view-csl" class="service-view hidden">
+    <!-- csl 專屬頂部橫幅 -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-[#065F46] to-[#991B1B] text-white py-16 sm:py-24 border-b-4 border-amber-400/60">
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-red-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-black/25 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-6 backdrop-blur-sm">
+          <span>📱 HKT 家居寬頻萬事屋｜網上銷售部門</span>
+          <span class="text-amber-400">•</span>
+          <span class="text-white">csl 5G 聖誕上台／攜號轉台禮遇</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
+          csl 5G 極速流動通訊聖誕月費
+          <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-200">
+            中港澳三地數據 · 旗艦出機及新號碼專享折扣
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-amber-50/90 max-w-2xl mx-auto leading-relaxed">
+          經網上銷售部門辦理 <strong class="text-amber-300">csl 5G 攜號轉台或新號碼上台</strong>，可享聖誕特惠月費、免行政費及高達數千元旗艦手機折扣！
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onclick="openDefaultWhatsApp('你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 12 月 csl 5G 流動通訊上台／轉台聖誕優惠。')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0F3D2E] shadow-xl shadow-black/25 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>📱 立即 WhatsApp 查詢 csl 5G 優惠</span>
+          </button>
+          <a
+            href="#csl-form"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-white/10 hover:bg-white/20 text-white border border-amber-300/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2"
+          >
+            <span>📝 填寫 csl 5G 專屬報價表</span>
+          </a>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-amber-300 font-black text-xl sm:text-2xl">🌏 中港澳三地數據</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">大灣區北上旅遊免換卡即用漫遊數據</div>
+          </div>
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-emerald-300 font-black text-xl sm:text-2xl">🚀 全港極速 5G 網絡</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">地鐵沿線及全港核心商業區高速覆蓋</div>
+          </div>
+          <div class="bg-black/25 border border-amber-300/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-rose-200 font-black text-xl sm:text-2xl">📲 旗艦手機出機優惠</div>
+            <div class="text-amber-50/85 text-xs sm:text-sm mt-1">iPhone 及 Samsung 旗艦機專享上台機價折扣</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- csl 5G 服務計劃卡片區 -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#0F3D2E] bg-emerald-100 border border-emerald-200 px-3.5 py-1 rounded-full">
+          📱 csl 5G 聖誕精選月費計劃 · 攜號轉台／新號碼適用
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">選擇適合你嘅 csl 5G 流動通訊計劃</h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+          支援攜號轉台（可提早預先鎖定聖誕優惠）及新號碼上台，亦歡迎查詢家庭副卡及旗艦出機優惠。
+        </p>
+      </div>
+
+      <div id="csl-plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- 由 JS 渲染 csl 計劃卡片 -->
+      </div>
+    </section>
+
+    <!-- csl 專屬查詢表單 -->
+    <section id="csl-form" class="py-16 sm:py-20 bg-gradient-to-b from-[#F5EFE6]/70 to-[#FFFDF9] border-t border-amber-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border-2 border-amber-200/90 p-6 sm:p-9">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-4 mb-6">
+            <div>
+              <h3 class="text-xl font-black text-[#0F3D2E]">📱 csl 5G 聖誕上台／轉台專屬報價查詢表</h3>
+              <p class="text-xs text-slate-500 mt-0.5">填妥後一鍵發送至 WhatsApp，專人為你核對轉台或出機優惠</p>
+            </div>
+            <span class="text-2xl">📲</span>
+          </div>
+
+          <form onsubmit="handleCslFormSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="csl-plan-select" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水 csl 5G 計劃 *</label>
+                <select id="csl-plan-select" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="csl 5G 50GB 本地數據計劃 ($138/月起)">csl 5G 50GB 本地數據計劃 ($138/月起)</option>
+                  <option value="csl 5G 110GB 中港澳三地數據皇牌計劃 ($198/月起)">csl 5G 110GB 中港澳三地數據皇牌計劃 ($198/月起)</option>
+                  <option value="csl 5G 旗艦手機上台折扣計劃 ($298/月起)">csl 5G 旗艦手機上台折扣計劃 ($298/月起)</option>
+                  <option value="其他數據用量 / 家庭多卡計劃查詢">其他數據用量 / 家庭多卡計劃查詢</option>
+                </select>
+              </div>
+              <div>
+                <label for="csl-apply-type" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">上台類型 *</label>
+                <select id="csl-apply-type" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="攜號轉台 (MNP)">攜號轉台 (MNP)</option>
+                  <option value="新號碼上台">新號碼上台</option>
+                  <option value="上台出旗艦手機">上台出旗艦手機</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="csl-name" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">聯絡稱呼 *</label>
+                <input type="text" id="csl-name" required placeholder="例如：陳先生 / 李小姐" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="csl-remarks" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">現用電訊商 / 預計轉台日期或心水機型 (選填)</label>
+                <input type="text" id="csl-remarks" placeholder="例如：現用 CMHK 下月到期 / 想問 iPhone 機價" class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] hover:opacity-95 text-amber-300 font-black text-base shadow-lg border border-amber-300/40 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2">
+              <span>📱 一鍵傳送 csl 5G 查詢至 WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <!-- 7. 三欄式頁尾 (Footer：品牌簡介 + 電訊服務 + 聯絡及追蹤) -->
   <footer class="bg-[#0F3D2E] text-amber-50/90 border-t-4 border-amber-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
@@ -623,21 +938,21 @@
           </p>
         </div>
 
-        <!-- 第二欄：電訊服務快捷連結 -->
+        <!-- 第二欄：電訊服務快捷連結（點擊可直接切換獨立分頁） -->
         <div class="md:col-span-3 space-y-3.5">
           <h4 class="text-white font-black text-base tracking-wide">電訊服務</h4>
           <ul class="space-y-2.5 text-sm text-amber-100/80">
             <li>
-              <a href="#plans" class="hover:text-amber-300 transition-colors">網上行家居寬頻</a>
+              <button type="button" onclick="switchServiceTab('broadband')" class="hover:text-amber-300 transition-colors cursor-pointer text-left">網上行家居寬頻</button>
             </li>
             <li>
-              <a href="#plans" class="hover:text-amber-300 transition-colors">5G 家居寬頻服務</a>
+              <button type="button" onclick="switchServiceTab('nowtv')" class="hover:text-amber-300 transition-colors cursor-pointer text-left">Now TV 收費電視</button>
             </li>
             <li>
-              <a href="#coverage-form" class="hover:text-amber-300 transition-colors">十八區覆蓋及報價查詢</a>
+              <button type="button" onclick="switchServiceTab('csl')" class="hover:text-amber-300 transition-colors cursor-pointer text-left">csl 5G 流動通訊</button>
             </li>
             <li>
-              <a href="#faq" class="hover:text-amber-300 transition-colors">常見問題</a>
+              <button type="button" onclick="switchServiceTab('broadband', 'faq')" class="hover:text-amber-300 transition-colors cursor-pointer text-left">常見問題</button>
             </li>
           </ul>
         </div>
@@ -884,6 +1199,110 @@
       }
     ];
 
+    // Now TV 專屬分頁計劃數據
+    const NOWTV_PLANS_DATA = [
+      {
+        id: "nowtv-ent",
+        speed: "Now 精選娛樂組合",
+        name: "亞洲劇集 · 電影 · 綜藝及新聞",
+        price: "98",
+        contract: "24 個月合約 · 支援機頂盒 / Now TV App",
+        popular: false,
+        tag: "🎬 聖誕追劇 · 家庭首選",
+        perks: [
+          "多條亞洲及歐美精選娛樂、電影及紀實頻道",
+          "包含 Now 新聞台、財經台及兒童益智節目",
+          "支援智能電視 App 及手機平板隨時點播",
+          "配合網上行光纖寬頻申請享額外加配折扣"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "nowtv-sports",
+        speed: "Now 超級體育組合",
+        name: "英超 · 西甲 · 歐聯 · 頂級體壇直播",
+        price: "238",
+        contract: "24 個月合約 · 4K 超高清指定賽事",
+        popular: true,
+        tag: "⚽ 球迷皇牌 · 聖誕狂歡直播",
+        perks: [
+          "全程直播英格蘭超級聯賽、西班牙甲組聯賽",
+          "涵蓋歐聯、歐霸、F1 賽車及網球大滿貫賽事",
+          "支援 4K 超高清指定賽事直播及賽事重溫",
+          "豁免安裝費並可選配 Now TV 機頂盒"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "nowtv-allin",
+        speed: "Now 全方位全包組合",
+        name: "超級體育 + 歐美電影 + 亞洲娛樂全齊",
+        price: "298",
+        contract: "24 個月合約 · 全家大小一站式娛樂",
+        popular: false,
+        tag: "👑 至尊全包 · 一步到位",
+        perks: [
+          "齊集超級體育組合全部頂級足球及體壇直播",
+          "包羅 HBO、荷里活猛片及亞洲人氣劇集",
+          "支援多部裝置登入，客廳電視與睡房平板同步睇",
+          "網上銷售部門專享聖誕限定優惠禮遇"
+        ],
+        extraNote: ""
+      }
+    ];
+
+    // csl 5G 專屬分頁計劃數據
+    const CSL_PLANS_DATA = [
+      {
+        id: "csl-5g-50gb",
+        speed: "csl 5G 50GB",
+        name: "本地 5G 極速數據入門計劃",
+        price: "138",
+        contract: "24 個月合約 · 攜號轉台 / 新號碼適用",
+        popular: false,
+        tag: "📶 高性價比 · 日常首選",
+        perks: [
+          "每月 50GB 全速 5G 本地流動數據（其後任用）",
+          "無限本地通話分鐘",
+          "包免費來電顯示及留言信箱服務",
+          "豁免每月 $18 隧道及流動電話牌照費"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-110gb",
+        speed: "csl 5G 110GB",
+        name: "中港澳三地數據皇牌計劃",
+        price: "198",
+        contract: "24 個月合約 · 北上旅遊免換卡",
+        popular: true,
+        tag: "🌏 聖誕外遊必備 · 最多人揀",
+        perks: [
+          "每月 110GB 全速 5G 數據（可於中國內地、香港及澳門共用）",
+          "無需換卡或額外購買漫遊日費，過關即自動連線",
+          "無限本地通話分鐘 + 免費中港澳接聽來電優惠",
+          "豁免每月 $18 行政費，攜號轉台享額外禮遇"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-handset",
+        speed: "csl 5G 旗艦出機王",
+        name: "大用量 5G + 旗艦手機機價勁減",
+        price: "298",
+        contract: "24 個月合約 · iPhone / Samsung 適用",
+        popular: false,
+        tag: "📲 聖誕換機 · 享巨額機價折扣",
+        perks: [
+          "每月 150GB+ 全速 5G 本地及大灣區數據",
+          "上台選購最新 iPhone 或 Samsung 旗艦機享高達數千元折扣",
+          "送 Now TV App 精選娛樂 / 體育體驗組合",
+          "可加配家庭副卡與家人共享 5G 極速網絡"
+        ],
+        extraNote: ""
+      }
+    ];
+
     // 速度配對器資料庫
     const RECOMMENDER_TIERS = {
       light: {
@@ -1050,6 +1469,182 @@
           }
         });
       });
+    }
+
+    // ==========================================
+    // 獨立分頁切換控制器（網上行寬頻 / Now TV / csl 5G）
+    // ==========================================
+    function switchServiceTab(tabName, targetAnchorId) {
+      const views = {
+        broadband: document.getElementById("view-broadband"),
+        nowtv: document.getElementById("view-nowtv"),
+        csl: document.getElementById("view-csl")
+      };
+
+      Object.keys(views).forEach((key) => {
+        if (!views[key]) return;
+        if (key === tabName) {
+          views[key].classList.remove("hidden");
+        } else {
+          views[key].classList.add("hidden");
+        }
+      });
+
+      // 更新所有分頁按鈕高亮狀態
+      document.querySelectorAll(".service-tab-btn").forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = btn.className
+            .replace(/bg-white\/10|text-amber-50\/90|hover:text-amber-300|hover:bg-white\/10|hover:bg-white\/20|font-bold/g, "")
+            .trim() + " bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] font-black shadow-sm";
+        } else {
+          btn.className = btn.className
+            .replace(/bg-gradient-to-r|from-amber-300|to-amber-400|text-\[#0F3D2E\]|font-black|shadow-sm/g, "")
+            .trim() + " bg-white/10 text-amber-50/90 hover:text-amber-300 hover:bg-white/20 font-bold";
+        }
+      });
+
+      if (targetAnchorId) {
+        const el = document.getElementById(targetAnchorId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==========================================
+    // 渲染 Now TV 與 csl 5G 專屬分頁計劃卡片
+    // ==========================================
+    function renderServiceSubPlans(gridId, plansArray, formSelectId, formSectionId, serviceTitle) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      grid.innerHTML = plansArray.map((plan) => {
+        const isPop = plan.popular;
+        const cardClass = isPop
+          ? "relative bg-gradient-to-b from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-7 xmas-gold-glow border-2 border-amber-400 flex flex-col justify-between transform lg:-translate-y-2"
+          : "relative bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg shadow-amber-900/5 border border-amber-200/90 flex flex-col justify-between hover:border-amber-400 transition-all";
+
+        const badgeClass = isPop
+          ? "bg-gradient-to-r from-amber-300 to-amber-400 text-[#0F3D2E] shadow-sm"
+          : "bg-red-50 text-[#991B1B] border border-red-200/80";
+
+        const checkColor = isPop ? "text-amber-300" : "text-[#0F3D2E]";
+        const subTextColor = isPop ? "text-amber-100/75" : "text-slate-500";
+        const dividerColor = isPop ? "border-amber-300/25" : "border-amber-100";
+
+        const perksHtml = plan.perks
+          .map(
+            (perk) => `
+            <li class="flex items-start gap-2.5 text-sm">
+              <span class="${checkColor} font-bold mt-0.5">✓</span>
+              <span class="${isPop ? "text-amber-50" : "text-slate-600"}">${perk}</span>
+            </li>
+          `
+          )
+          .join("");
+
+        return `
+          <div class="${cardClass}">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-4">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full ${badgeClass}">${plan.tag}</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black tracking-tight ${isPop ? "text-white" : "text-[#0F3D2E]"}">${plan.speed}</div>
+              <div class="text-sm font-bold mt-1.5 ${isPop ? "text-amber-300" : "text-[#B91C1C]"}">${plan.name}</div>
+
+              <div class="mt-5 pb-5 border-b ${dividerColor} flex items-baseline gap-1">
+                <span class="text-sm font-bold ${subTextColor}">月費 $</span>
+                <span class="text-4xl font-black tracking-tight">${plan.price}</span>
+                <span class="text-xs ${subTextColor}">/月起</span>
+              </div>
+              <div class="mt-2 text-xs font-semibold ${subTextColor}">${plan.contract}</div>
+
+              <ul class="mt-5 space-y-2.5">
+                ${perksHtml}
+              </ul>
+            </div>
+
+            <div class="mt-7 space-y-2.5">
+              <button
+                type="button"
+                onclick="openWhatsAppWithText('你好！我想向【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】查詢 12 月 ${serviceTitle} 聖誕優惠：【${plan.speed} (${plan.name}) - 月費$${plan.price}/月起】詳情。')"
+                class="w-full py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  isPop
+                    ? "bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#0F3D2E] shadow-md"
+                    : "bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white border border-amber-300/40"
+                }"
+              >
+                <span>🎄 立即 WhatsApp 查詢優惠</span>
+              </button>
+              <button
+                type="button"
+                onclick="selectSubServicePlan('${formSelectId}', '${formSectionId}', '${plan.speed}')"
+                class="w-full py-2.5 rounded-xl font-semibold text-xs border transition-colors cursor-pointer ${
+                  isPop
+                    ? "border-amber-300/40 text-amber-100 hover:bg-white/10"
+                    : "border-amber-200 text-[#0F3D2E] hover:bg-amber-50"
+                }"
+              >
+                選取並填寫專屬報價表
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectSubServicePlan(selectId, sectionId, keyword) {
+      const selectEl = document.getElementById(selectId);
+      if (selectEl) {
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value.includes(keyword)) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function handleNowTvFormSubmit(event) {
+      event.preventDefault();
+      const plan = document.getElementById("nowtv-plan-select").value;
+      const customerType = document.getElementById("nowtv-customer-type").value;
+      const name = document.getElementById("nowtv-name").value.trim();
+      const remarks = document.getElementById("nowtv-remarks").value.trim();
+
+      const lines = [
+        `📺【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】Now TV 聖誕報價查詢`,
+        `• 心水組合：${plan}`,
+        `• 服務狀況：${customerType}`,
+        `• 聯絡稱呼：${name}`,
+        remarks ? `• 備註需求：${remarks}` : null
+      ].filter(Boolean);
+
+      openWhatsAppWithText(lines.join("\n"));
+    }
+
+    function handleCslFormSubmit(event) {
+      event.preventDefault();
+      const plan = document.getElementById("csl-plan-select").value;
+      const applyType = document.getElementById("csl-apply-type").value;
+      const name = document.getElementById("csl-name").value.trim();
+      const remarks = document.getElementById("csl-remarks").value.trim();
+
+      const lines = [
+        `📱【${SITE_CONFIG.brandName}｜${SITE_CONFIG.departmentName}】csl 5G 聖誕報價查詢`,
+        `• 心水計劃：${plan}`,
+        `• 上台類型：${applyType}`,
+        `• 聯絡稱呼：${name}`,
+        remarks ? `• 備註需求：${remarks}` : null
+      ].filter(Boolean);
+
+      openWhatsAppWithText(lines.join("\n"));
     }
 
     // ==========================================
@@ -1306,6 +1901,8 @@
     // 頁面載入後初始化
     window.addEventListener("DOMContentLoaded", () => {
       renderPlans();
+      renderServiceSubPlans("nowtv-plans-grid", NOWTV_PLANS_DATA, "nowtv-plan-select", "nowtv-form", "Now TV 收費電視");
+      renderServiceSubPlans("csl-plans-grid", CSL_PLANS_DATA, "csl-plan-select", "csl-form", "csl 5G 流動通訊");
       renderSpecialEstates();
       updateRecommender("medium");
       initSnowfall();
