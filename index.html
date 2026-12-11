@@ -907,6 +907,52 @@
       <div id="csl-plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         <!-- 由 JS 渲染 csl 計劃卡片 -->
       </div>
+
+      <!-- 副卡追加優惠：數據共享專區 -->
+      <div class="mt-10 bg-gradient-to-r from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400/80 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-black px-3.5 py-1 rounded-full bg-amber-400 text-[#0F3D2E]">
+              👨‍👩‍👧‍👦 家庭多卡共享 · 副卡加配禮遇
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              副卡追加優惠：數據共享
+            </h3>
+            <p class="text-xs sm:text-sm text-amber-100/90">
+              主卡客戶可為家人加配附屬 SIM 卡共享數據，最多可加至第 5 張 SIM，平均每人月費更抵用！
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1 max-w-2xl">
+            <div class="bg-white/10 backdrop-blur-sm border border-amber-300/40 rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-bold text-amber-200">第 2 張 SIM</div>
+              <div class="mt-1 text-xl sm:text-2xl font-black text-white">+$120<span class="text-xs font-normal text-amber-100/80">/月</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-amber-300/40 rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-bold text-amber-200">第 3 張 SIM</div>
+              <div class="mt-1 text-xl sm:text-2xl font-black text-white">+$100<span class="text-xs font-normal text-amber-100/80">/月</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-amber-300/40 rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-bold text-amber-200">第 4 張 SIM</div>
+              <div class="mt-1 text-xl sm:text-2xl font-black text-white">+$60<span class="text-xs font-normal text-amber-100/80">/月</span></div>
+            </div>
+            <div class="bg-amber-400/20 backdrop-blur-sm border-2 border-amber-300 rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-black text-amber-300">第 5 張 SIM</div>
+              <div class="mt-1 text-xl sm:text-2xl font-black text-white">+$20<span class="text-xs font-normal text-amber-100/80">/月</span></div>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <button
+              type="button"
+              onclick="openDefaultWhatsApp('你好！我想向【HKT 家居寬頻萬事屋｜網上銷售部門】查詢 csl 副卡追加優惠（數據共享：第2張+$120/月、第3張+$100/月、第4張+$60/月、第5張+$20/月）詳情。')"
+              class="w-full lg:w-auto px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#0F3D2E] font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer whitespace-nowrap"
+            >
+              📱 WhatsApp 查詢副卡加配
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- csl 專屬查詢表單 -->
@@ -926,12 +972,14 @@
               <div>
                 <label for="csl-plan-select" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水 csl 服務計劃 *</label>
                 <select id="csl-plan-select" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                  <option value="csl 5G 30GB 轉台限時優惠 ($98/月 · 36個月合約)">csl 5G 30GB 轉台限時優惠 ($98/月 · 36個月合約)</option>
-                  <option value="csl 5G 60GB 轉台限時優惠 ($168+$18/月 · 轉台免$18行政費)">csl 5G 60GB 轉台限時優惠 ($168+$18/月 · 轉台免$18行政費)</option>
-                  <option value="csl 4.5G 14GB 42Mbps 無限FUP ($120+$18/月 · 轉台免$18行政費)">csl 4.5G 14GB 42Mbps 無限FUP ($120+$18/月 · 轉台免$18行政費)</option>
-                  <option value="csl 4.5G 40GB 全速無限FUP ($158+$18/月 · 轉台免$18行政費)">csl 4.5G 40GB 全速無限FUP ($158+$18/月 · 轉台免$18行政費)</option>
-                  <option value="csl 中小幼學生5G服務計劃 ($78/月 · 10GB全速+無限)">csl 中小幼學生5G服務計劃 ($78/月 · 10GB全速+無限)</option>
-                  <option value="其他數據用量 / 家庭多卡計劃查詢">其他數據用量 / 家庭多卡計劃查詢</option>
+                  <option value="csl 5G 30GB 轉台限時優惠 ($98)">csl 5G 30GB 轉台限時優惠 ($98/月 · 36個月合約)</option>
+                  <option value="csl 5G 60GB 轉台限時優惠 ($168)">csl 5G 60GB 轉台限時優惠 ($168+$18/月 · 轉台免$18行政費)</option>
+                  <option value="csl 5G 中港澳三地數據計劃 - 60GB本地+20GB三地共享 ($298)">csl 5G 中港澳三地數據計劃 - 60GB本地+20GB三地共享 ($298)</option>
+                  <option value="csl 5G 中港澳三地數據計劃 - 110GB本地+40GB三地共享 ($398)">csl 5G 中港澳三地數據計劃 - 110GB本地+40GB三地共享 ($398)</option>
+                  <option value="csl 4.5G 14GB 42Mbps 無限FUP ($120)">csl 4.5G 14GB 42Mbps無限FUP ($120)</option>
+                  <option value="csl 4.5G 40GB 全速無限FUP ($158)">csl 4.5G 40GB全速無限FUP ($158)</option>
+                  <option value="csl 中小幼學生5G服務計劃 ($78/月)">csl 中小幼學生5G服務計劃 ($78)</option>
+                  <option value="其他數據用量查詢">其他數據用量查詢</option>
                 </select>
               </div>
               <div>
@@ -1368,6 +1416,50 @@
           "無限本地通話分鐘",
           "國際長途電話 100 分鐘",
           "免費來電過濾服務",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-gba-298-60gb",
+        speed: "csl 5G · 中港澳三地數據計劃",
+        name: "攜號轉台 / 新號碼適用 · 60GB本地 + 20GB三地共享",
+        price: "298",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: false,
+        tag: "🌏 中港澳三地共享 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "60GB 全速本地數據",
+          "20GB + 其後512kbps（無限任用黃金漫遊數據）<br />-（於香港、內地，澳門共享數據）",
+          "無限本地通話分鐘",
+          "漫遊語音通話 100 分鐘<br />-（於內地，澳門接聽及致電回港、內地及澳門）",
+          "免費來電過濾服務",
+          "豁免微信本地數據用量",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-gba-398-110gb",
+        speed: "csl 5G · 中港澳三地數據計劃",
+        name: "攜號轉台 / 新號碼適用 · 110GB本地 + 40GB三地共享",
+        price: "398",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: true,
+        tag: "🌏 大用量三地共享 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "110GB 全速本地數據",
+          "40GB + 其後512kbps（無限任用黃金漫遊數據）<br />-（於香港、內地，澳門共享數據）",
+          "無限本地通話分鐘",
+          "漫遊語音通話 100 分鐘<br />-（於內地，澳門接聽及致電回港、內地及澳門）",
+          "免費來電過濾服務",
+          "豁免微信本地數據用量",
           "「傾 King」App（免費漫遊通話服務）"
         ],
         extraNote: ""
