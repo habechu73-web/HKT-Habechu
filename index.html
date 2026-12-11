@@ -1248,6 +1248,383 @@
       }
     };
 
+    // 特別優惠價指定地址列表（附對應香港十八區以便一鍵自動填入）
+    const SPECIAL_OFFER_ESTATES = [
+      { name: "彩石邨", district: "觀塘區" },
+      { name: "世運路簡約公屋", district: "九龍城區" },
+      { name: "樂嶺軒", district: "北區" },
+      { name: "宏緻苑", district: "觀塘區" },
+      { name: "朗天苑", district: "元朗區" },
+      { name: "滿田邨", district: "屯門區" },
+      { name: "世運道簡約公屋第二期", district: "九龍城區" },
+      { name: "錦柏苑", district: "馬鞍山 / 沙田區" },
+      { name: "裕興苑", district: "東涌 / 離島區" },
+      { name: "常安街簡約公屋", district: "東區" },
+      { name: "雋東邨", district: "東涌 / 離島區" },
+      { name: "啟盈苑", district: "九龍城區" },
+      { name: "鳳凰嶺邨", district: "北區" },
+      { name: "曉茵邨", district: "元朗區" },
+      { name: "屯門欣寶路簡約公屋", district: "屯門區" },
+      { name: "屯門青發街簡約公屋", district: "屯門區" },
+      { name: "恆光街簡約公屋", district: "沙田區" },
+      { name: "盛緻苑", district: "東涌 / 離島區" }
+    ];
+
+    // 統一寬頻計劃數據庫（無私人住宅/公屋分類，無續約字眼，包含 5G 家居寬頻計劃）
+    const PLANS_DATA = [
+      {
+        id: "1000m-xmas",
+        speed: "1000M",
+        name: "光纖入門版",
+        price: "108",
+        contract: "36 個月合約",
+        popular: false,
+        tag: "❄️ 光纖入門 · 高性價比",
+        perks: [
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "Now TV app探索組合",
+          "Router Wifi 6",
+          "豁免最高$980安裝費"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "2500m-xmas",
+        speed: "2500M",
+        name: "皇牌之選",
+        price: "148",
+        contract: "36 個月合約",
+        popular: true,
+        tag: "🎄 人氣首選 · 最多家庭選用",
+        perks: [
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻",
+          "Now TV app探索組合",
+          "Netvigator Shield 防毒服務",
+          "豁免最高$980安裝費"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "1000m-voucher-24m",
+        speed: "⭐1000M 光纖入屋",
+        name: "24個月 · 一筆過：$4,988",
+        price: "82.8",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "24 個月合約 · 一筆過：$4,988（扣除3,000現金券後，平均月費$82.8‼）",
+        popular: false,
+        tag: "🎁 送$3,000電子現金券",
+        perks: [
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "HKT 家居電話服務",
+          "Now TV app探索組合",
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
+        ],
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
+      },
+      {
+        id: "2500m-voucher-24m",
+        speed: "⭐2500M 超級光纖",
+        name: "24個月 · 一筆過：$5,988",
+        price: "124.5",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "24 個月合約 · 一筆過：$5,988",
+        popular: true,
+        tag: "🎁 送$3,000券 + 免費Wi-Fi 7",
+        perks: [
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻",
+          "Router Wi-Fi7",
+          "Now TV app探索組合",
+          "HKT 家居電話服務",
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
+        ],
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
+      },
+      {
+        id: "5g-108-xmas",
+        speed: "5G 家居寬頻 Wifi 6",
+        name: "5G 家居寬頻服務(✨指定地址)",
+        price: "108",
+        contract: "36個月合約",
+        popular: false,
+        tag: "📶 免拉線 · 即插即用",
+        perks: [
+          "Wifi 6 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
+        ],
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
+      },
+      {
+        id: "5g-168-xmas",
+        speed: "5G 家居寬頻 Wifi 7",
+        name: "5G 家居寬頻服務(✨指定地址)",
+        price: "168",
+        contract: "36個月合約",
+        popular: true,
+        tag: "🚀 5G 旗艦 · 配 Wi-Fi 7",
+        perks: [
+          "Wifi 7 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
+        ],
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
+      }
+    ];
+
+    // csl 5G / 4.5G / 學生專屬分頁計劃數據
+    const CSL_PLANS_DATA = [
+      {
+        id: "csl-5g-98-mnp",
+        speed: "csl 5G · 30GB",
+        name: "指定供應商轉台限時優惠（需於2027年1月31日前成功轉台）",
+        price: "98",
+        pricePrefix: "月費 $",
+        priceSuffix: "/月",
+        contract: "36個月合約 · 已豁免$18 行政費",
+        popular: true,
+        tag: "🔥 指定供應商轉台限時優惠",
+        perks: [
+          "30GB 全速 + 其後1Mbps（無限本地數據任用）",
+          "3GB 中國內地及澳門數據（黃金漫遊）",
+          "已豁免 $18 行政費",
+          "無限本地通話分鐘",
+          "國際長途電話 100 分鐘",
+          "免費來電過濾服務",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: "⏰ 指定供應商轉台限時優惠，需於 2027年1月31日 前成功轉台。"
+      },
+      {
+        id: "csl-5g-168-mnp",
+        speed: "csl 5G · 60GB",
+        name: "攜號轉台 / 新號碼適用",
+        price: "168",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: false,
+        tag: "🚀 5G 大用量 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "60GB 全速 + 其後1Mbps（無限本地數據任用）",
+          "3GB 中國內地及澳門數據（黃金漫遊）",
+          "無限本地通話分鐘",
+          "國際長途電話 100 分鐘",
+          "免費來電過濾服務",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-gba-298-60gb",
+        speed: "csl 5G 中港澳三地數據 · 60GB",
+        name: "攜號轉台 / 新號碼適用 · 20GB三地共享黃金漫遊",
+        price: "298",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: false,
+        tag: "🌏 中港澳三地數據計劃 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "60GB 全速本地數據",
+          "20GB + 其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
+          "無限本地通話分鐘",
+          "漫遊語音通話 100 分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
+          "免費來電過濾服務",
+          "豁免微信本地數據用量",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-5g-gba-298-110gb",
+        speed: "csl 5G 中港澳三地數據 · 110GB",
+        name: "攜號轉台 / 新號碼適用 · 40GB三地共享黃金漫遊",
+        price: "298",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: true,
+        tag: "🌏 中港澳三地大用量 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "110GB 全速本地數據",
+          "40GB + 其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
+          "無限本地通話分鐘",
+          "漫遊語音通話 100 分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
+          "免費來電過濾服務",
+          "豁免微信本地數據用量",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-45g-120",
+        speed: "csl 4.5G · 14GB FUP",
+        name: "攜號轉台 / 新號碼適用",
+        price: "120",
+        pricePrefix: "$",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: false,
+        tag: "4.5G 無限本地數據FUP",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "14GB 42Mbps 無限本地數據 FUP",
+          "無限本地通話分鐘"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-45g-158",
+        speed: "csl 4.5G · 40GB FUP",
+        name: "攜號轉台 / 新號碼適用",
+        price: "158",
+        pricePrefix: "$",
+        priceSuffix: "+$18/月 (原價$298+$18)",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: false,
+        tag: "4.5G 全速無限FUP + 中澳數據",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "40GB 全速無限本地數據 FUP",
+          "2GB 中國內地及澳門數據",
+          "無限本地通話分鐘"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "csl-student-5g-78",
+        speed: "🎓 csl 中小幼學生5G",
+        name: "攜號轉台 / 新號碼適用 · 須提供有效本地學生證或學生手冊",
+        price: "78",
+        pricePrefix: "月費 $",
+        priceSuffix: "/月 (原價$88+$18)",
+        contract: "24/36個月合約",
+        popular: true,
+        tag: "🎓 中小幼學生 5G · 攜號轉台 / 新號碼適用",
+        perks: [
+          "10GB 全速 + 其後1Mbps（無限本地數據任用）",
+          "1GB 中國及澳門數據（黃金漫遊）",
+          "無限本地通話分鐘",
+          "免費來電過濾服務"
+        ],
+        extraNote: "🎓 攜號轉台 / 新號碼適用，申請時須提供有效本地學生證或學生手冊。"
+      }
+    ];
+
+    // Now TV 專屬分頁計劃數據
+    const NOWTV_PLANS_DATA = [
+      {
+        id: "nowtv-triple-football",
+        speed: "三重足球精選組合",
+        name: "英超 · 西甲 · MUTV · 英超官方頻道",
+        price: "248",
+        pricePrefix: "月費低至 $",
+        priceSuffix: " (原價$328)",
+        contract: "24 個月合約 · 支援機頂盒 / Now TV App",
+        popular: false,
+        tag: "⚽ 足球精選",
+        perks: [
+          "足球組合（英超、西甲）",
+          "MUTV（曼聯台）",
+          "Now Sports Premier League TV（英超官方頻道）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "nowtv-6star-sports-ent",
+        speed: "6星級體育及娛樂精選",
+        name: "歐洲頂級足球 · 世界體壇盛事 · 娛樂精選",
+        price: "328",
+        pricePrefix: "月費低至 $",
+        priceSuffix: " (原價$428)",
+        contract: "24 個月合約 · 體育娛樂一步到位",
+        popular: true,
+        tag: "🏆 體育迷必選",
+        perks: [
+          "🏆 歐洲頂級足球賽事<br />（英超、西甲、意甲、德國、法甲、歐聯、歐霸、歐協聯）",
+          "其他世界級體壇盛事<br />（🎾網球四大滿貫、🎱世界桌球巡迴賽、🏓乒乓球(WTT)、🏸世界羽聯賽事、⛳高爾夫球四大滿貫、🏈NFL美式足球賽）",
+          "🏁 國際賽車賽事<br />（🏎F1、🏍MotoGP）",
+          "🎬 娛樂精選<br />（亞洲星級娛樂組合／歐美星級娛樂組合(HBO Max)）"
+        ],
+        extraNote: ""
+      },
+      {
+        id: "nowtv-star-entertainment",
+        speed: "Now 星級娛樂精選",
+        name: "HBO Max 標準 $148 (原價$158) / 高級 $168 (原價$178)",
+        price: "148",
+        pricePrefix: "月費低至 $",
+        priceSuffix: " 起",
+        contract: "24 個月合約 · 支援第三方 HBO Max 應用程式",
+        popular: false,
+        tag: "🎬 影視劇集精選",
+        perks: [
+          "HBO Max 標準：月費低至 $148（原價 $158），可同時在兩部裝置上於第三方 HBO Max 應用程式以全高清畫質觀看",
+          "HBO Max 高級：月費低至 $168（原價 $178），可同時在四部裝置上於第三方 HBO Max 應用程式以 4K UHD 及杜比全景聲觀看",
+          "Now 星級娛樂精選中的大部分 HBO Max 節目可透過第三方 HBO Max 應用程式觀看"
+        ],
+        extraNote: "*HBO Max 節目內容暫不支援於華為設備播放。"
+      },
+      {
+        id: "nowtv-nba-promo",
+        speed: "🏀 NBA 組合",
+        name: "NBA 籃球賽事直播精選",
+        price: "48",
+        pricePrefix: "月費低至 $",
+        priceSuffix: " (原價$98)",
+        contract: "限時優惠 · 籃球迷必備",
+        popular: false,
+        tag: "🔥 限時優惠 · 激減一半",
+        perks: [
+          "月費低至 $48（原價 $98）",
+          "緊貼 NBA 精彩賽事直播及精華重溫",
+          "支援 Now TV 機頂盒及流動裝置同步觀看"
+        ],
+        extraNote: ""
+      }
+    ];
+
+    // 速度配對器資料庫
+    const RECOMMENDER_TIERS = {
+      light: {
+        speed: "1000M",
+        title: "光纖入門版",
+        price: "108",
+        desc: "適合 1–2 人小家庭日常煲劇、視像通話及瀏覽網頁，獨立光纖入屋並享豁免最高$980安裝費。"
+      },
+      medium: {
+        speed: "2500M",
+        title: "皇牌之選",
+        price: "148",
+        desc: "最適合 3–4 人家庭同時串流 4K 影片、居家辦公視像會議及多部手機連接，享豁免最高$980安裝費。"
+      },
+      heavy: {
+        speed: "5G 家居寬頻 ($108)",
+        title: "5G 家居寬頻服務(✨指定地址) · Wifi 6 Router",
+        price: "108",
+        desc: "36個月合約，包 Wifi 6 Router、250GB + 無限數據、Netvigator Shield 防毒服務、14日試用保證及無需安裝即插即用。"
+      },
+      ultra: {
+        speed: "5G 家居寬頻 ($168)",
+        title: "5G 家居寬頻服務(✨指定地址) · Wifi 7 Router",
+        price: "168",
+        desc: "36個月合約，升級配備 Wifi 7 Router、250GB + 無限數據、Netvigator Shield 防毒服務、14日試用保證及無需安裝即插即用。"
+      }
+    };
+
     let currentRecommendedTier = "medium";
     let lastGeneratedWhatsAppUrl = "";
     let currentServiceTab = "broadband";
