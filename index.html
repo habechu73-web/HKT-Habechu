@@ -6,17 +6,23 @@
   <title>HKT 家居寬頻萬事屋｜網上行寬頻・Now TV・csl 精選優惠</title>
   <meta name="description" content="HKT 網上銷售部門專人一對一跟進，提供光纖寬頻、5G 家居寬頻、Now TV 收費電視及 csl 5G 流動通訊精選優惠，全港 18 區極速查線報價。" />
 
+  <!-- 瀏覽器分頁小圖示 (Favicon - 內嵌專屬 SVG 確保任何環境都清晰顯示) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B253A'/%3E%3Cstop offset='100%25' stop-color='%23071826'/%3E%3C/linearGradient%3E%3ClinearGradient id='house' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='url(%23bg)'/%3E%3Cpath d='M24 56 L60 26 L96 56 V96 H24 Z' fill='none' stroke='url(%23house)' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M44 18 Q60 6 76 18' fill='none' stroke='%2338BDF8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 24 Q60 16 70 24' fill='none' stroke='%23FBBF24' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='38' y='46' width='44' height='32' rx='12' fill='%23F8FAFC'/%3E%3Crect x='43' y='51' width='34' height='22' rx='8' fill='%230F172A'/%3E%3Ccircle cx='53' cy='61' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='67' cy='61' r='3.5' fill='%2338BDF8'/%3E%3Cpath d='M55 67 Q60 71 65 67' fill='none' stroke='%2338BDF8' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M43 46 Q60 34 77 46 Z' fill='%23F97316'/%3E%3Crect x='36' y='84' width='48' height='18' rx='6' fill='%230F2942' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='60' y='96' font-size='10' font-weight='900' fill='%23FFFFFF' text-anchor='middle' font-family='sans-serif'%3E萬事屋%3C/text%3E%3C/svg%3E" />
+
   <!-- Open Graph / WhatsApp / Facebook / Threads 中文預覽卡片設定 -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HKT 家居寬頻萬事屋｜網上銷售部門" />
   <meta property="og:title" content="HKT 家居寬頻萬事屋｜網上行寬頻・Now TV・csl 5G 精選優惠" />
   <meta property="og:description" content="HKT 網上銷售部門專人一對一跟進！新登記安裝及轉台專享折實月費、指定屋苑特別優惠價，全港 18 區免費查線報價。" />
+  <meta property="og:url" content="https://hkt-broadband-xmas.vercel.app/" />
+  <meta property="og:image" content="https://hkt-broadband-xmas.vercel.app/telecom_yorozuya.jpeg" />
   <meta property="og:locale" content="zh_HK" />
 
   <!-- Twitter / Threads 摘要卡片設定 -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="HKT 家居寬頻萬事屋｜網上行寬頻・Now TV・csl 5G 精選優惠" />
   <meta name="twitter:description" content="HKT 網上銷售部門專人一對一跟進，提供光纖寬頻、5G 家居寬頻、Now TV 及 csl 5G 精選優惠。" />
+  <meta name="twitter:image" content="https://hkt-broadband-xmas.vercel.app/telecom_yorozuya.jpeg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -81,10 +87,45 @@
   <header class="sticky top-0 z-50 bg-[#0F3D2E]/95 backdrop-blur-md border-b border-amber-400/30 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-        <!-- 品牌 Logo 與部門名稱 -->
+        <!-- 品牌 Logo 與部門名稱（優先載入 telecom_yorozuya.jpeg，若未上傳則無縫顯示專屬矢量機械人 ICON） -->
         <a href="#top" onclick="switchServiceTab('broadband')" class="flex items-center gap-3 group min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] border border-amber-300/60 flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
-            🎄
+          <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center">
+            <img
+              src="/telecom_yorozuya.jpeg"
+              alt="HKT 家居寬頻萬事屋 Logo"
+              class="w-full h-full object-cover relative z-10"
+              onerror="this.style.display='none'"
+            />
+            <!-- 內嵌專屬品牌矢量 ICON（當外部圖檔尚未部署時自動顯示，絕不破圖） -->
+            <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0" aria-hidden="true">
+              <defs>
+                <linearGradient id="navHouseGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="#091E32" />
+              <!-- 屋形霓虹外框 -->
+              <path d="M22 56 L60 25 L98 56 V96 H22 Z" fill="none" stroke="url(#navHouseGrad)" stroke-width="5" stroke-linejoin="round" />
+              <!-- 頂部 Wi-Fi 波紋 -->
+              <path d="M42 17 Q60 5 78 17" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+              <path d="M49 23 Q60 15 71 23" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" />
+              <!-- 左右衛星天線 -->
+              <circle cx="31" cy="54" r="6" fill="#CBD5E1" />
+              <circle cx="89" cy="54" r="6" fill="#CBD5E1" />
+              <!-- 機械人頭部與螢幕 -->
+              <rect x="37" y="45" width="46" height="33" rx="12" fill="#F8FAFC" />
+              <rect x="42" y="50" width="36" height="23" rx="8" fill="#0F172A" />
+              <circle cx="52" cy="60" r="3.5" fill="#38BDF8" />
+              <circle cx="68" cy="60" r="3.5" fill="#38BDF8" />
+              <path d="M54 66 Q60 70 66 66" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+              <!-- 工程帽 -->
+              <path d="M42 45 Q60 32 78 45 Z" fill="#F97316" />
+              <rect x="40" y="43" width="40" height="4" rx="2" fill="#38BDF8" />
+              <!-- 底部品牌銘牌 -->
+              <rect x="18" y="84" width="84" height="22" rx="7" fill="#0F2942" stroke="#38BDF8" stroke-width="2" />
+              <text x="60" y="99" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="sans-serif">家居寬頻萬事屋</text>
+            </svg>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -357,7 +398,7 @@
         <div id="quote-form-card" class="lg:col-span-7 bg-white rounded-3xl shadow-xl shadow-amber-900/5 border-2 border-amber-200/90 p-6 sm:p-9 transition-all">
           <div class="flex items-center justify-between border-b border-amber-100 pb-4 mb-6">
             <div>
-              <h3 class="text-xl font-black text-[#0F3D2E]">🎄 😂12月聖誕寬頻報價及覆蓋查詢表</h3>
+              <h3 class="text-xl font-black text-[#0F3D2E]">🎄 12月聖誕寬頻報價及覆蓋查詢表</h3>
               <p class="text-xs text-slate-500 mt-0.5">填妥後一鍵發送至 WhatsApp回覆</p>
             </div>
             <span class="text-2xl">🎁</span>
@@ -649,11 +690,13 @@
         <!-- FAQ 5 -->
         <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#0F3D2E] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-            <span>Q5. 12月聖誕假期期間照常接受申請及預約安裝嗎？</span>
+            <span>Q5. 甚麼是F5G-A ?</span>
             <span class="faq-icon text-xl font-normal text-[#B91C1C]">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
-            照常服務！網上銷售部門於 12 月整個聖誕月及公眾假期期間均設有專人線上跟進報價及處理新登記／轉台申請，最快可安排數個工作天內上門安裝光纖寬頻。
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3 space-y-3">
+            <p>F5G-A 是 F5G Advanced（第五代固定網絡進階版）的簡稱。</p>
+            <p>制定全球資訊科技與通訊技術（ICT）標準的歐洲技術標準協會（ETSI），發佈的《F5G Advanced代際定義標準》中，首次為固網寬頻設立新標準「F5G-A」。只要是符合此標準的網絡，代表其速度、頻寬、時延、網絡可靠性和效能節約等方面都有顯著提升。</p>
+            <p>由於這個標準是由權威性的ETSI定立，而網上行就擁有全香港唯一公佈符合這個標準的本地寬頻網絡供應商。</p>
           </div>
         </div>
       </div>
@@ -760,6 +803,7 @@
                   <option value="Now 星級娛樂精選 - HBO Max 標準 ($148/月 · 原價$158)">Now 星級娛樂精選 - HBO Max 標準 ($148/月 · 原價$158)</option>
                   <option value="Now 星級娛樂精選 - HBO Max 高級 ($168/月 · 原價$178)">Now 星級娛樂精選 - HBO Max 高級 ($168/月 · 原價$178)</option>
                   <option value="NBA 組合限時優惠 ($48/月 · 原價$98)">NBA 組合限時優惠 ($48/月 · 原價$98)</option>
+                  <option value="未有決定, 由專員介紹">未有決定, 由專員介紹</option>
                 </select>
               </div>
               <div>
@@ -990,8 +1034,27 @@
         <!-- 第一欄：品牌名稱及簡介 -->
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] border border-amber-300/70 flex items-center justify-center text-2xl shadow-md shrink-0">
-              🎄
+            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden flex items-center justify-center">
+              <img
+                src="/telecom_yorozuya.jpeg"
+                alt="HKT 家居寬頻萬事屋 Logo"
+                class="w-full h-full object-cover relative z-10"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0" aria-hidden="true">
+                <rect width="120" height="120" fill="#091E32" />
+                <path d="M22 56 L60 25 L98 56 V96 H22 Z" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linejoin="round" />
+                <path d="M42 17 Q60 5 78 17" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+                <path d="M49 23 Q60 15 71 23" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" />
+                <rect x="37" y="45" width="46" height="33" rx="12" fill="#F8FAFC" />
+                <rect x="42" y="50" width="36" height="23" rx="8" fill="#0F172A" />
+                <circle cx="52" cy="60" r="3.5" fill="#38BDF8" />
+                <circle cx="68" cy="60" r="3.5" fill="#38BDF8" />
+                <path d="M54 66 Q60 70 66 66" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M42 45 Q60 32 78 45 Z" fill="#F97316" />
+                <rect x="18" y="84" width="84" height="22" rx="7" fill="#0F2942" stroke="#38BDF8" stroke-width="2" />
+                <text x="60" y="99" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="sans-serif">家居寬頻萬事屋</text>
+              </svg>
             </div>
             <div>
               <div class="text-white font-black text-xl tracking-tight leading-tight">HKT 家居寬頻萬事屋</div>
