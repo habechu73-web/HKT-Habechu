@@ -902,9 +902,37 @@
         <p class="mt-3 text-slate-600 text-sm sm:text-base">
           支援攜號轉台（可提早預先鎖定聖誕優惠）及新號碼上台，亦歡迎查詢家庭多卡共享優惠。
         </p>
+
+        <!-- csl 計劃三大分類篩選按鈕（5G計劃 / 4.5G計劃 / 學生計劃） -->
+        <div class="mt-7 inline-grid grid-cols-3 gap-2 sm:gap-3 p-1.5 bg-amber-100/80 border border-amber-300 rounded-2xl shadow-sm w-full max-w-lg">
+          <button
+            type="button"
+            data-csl-cat="5g"
+            onclick="filterCslPlans('5g')"
+            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer bg-gradient-to-r from-[#0F3D2E] to-[#14532D] text-amber-300 shadow-md"
+          >
+            🚀 5G計劃
+          </button>
+          <button
+            type="button"
+            data-csl-cat="45g"
+            onclick="filterCslPlans('45g')"
+            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
+          >
+            📶 4.5G計劃
+          </button>
+          <button
+            type="button"
+            data-csl-cat="student"
+            onclick="filterCslPlans('student')"
+            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
+          >
+            🎓 學生計劃
+          </button>
+        </div>
       </div>
 
-      <div id="csl-plans-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      <div id="csl-plans-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         <!-- 由 JS 渲染 csl 計劃卡片 -->
       </div>
 
@@ -973,10 +1001,12 @@
                 <label for="csl-plan-select" class="block text-xs font-bold text-[#0F3D2E] mb-1.5">心水 csl 服務計劃 *</label>
                 <select id="csl-plan-select" required class="w-full rounded-xl border border-amber-200 bg-[#FFFDF9] px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
                   <option value="csl 5G 30GB 轉台限時優惠 ($98/月)">5G 30GB 轉台限時優惠 ($98/月)</option>
-                  <option value="csl 5G 60GB 轉台限時優惠 ($168/月)">5G 60GB ($168/月)</option>
+                  <option value="csl 5G 60GB ($168/月)">5G 60GB ($168/月)</option>
+                  <option value="csl 5G 100GB ($198/月)">5G 100GB ($198/月)</option>
                   <option value="csl 5G 中港澳三地數據計劃 - 60GB本地+20GB三地共享 ($298/月)">5G 中港澳三地數據計劃 - 60GB本地+20GB三地共享 ($298/月)</option>
                   <option value="csl 5G 中港澳三地數據計劃 - 110GB本地+40GB三地共享 ($398/月)">5G 中港澳三地數據計劃 - 110GB本地+40GB三地共享 ($398/月)</option>
-                  <option value="csl 4.5G 14GB 42Mbps 無限 ($120/月)">4.5G 14GB 42Mbps無限 ($120/月)</option>
+                  <option value="csl 4.5G 20GB 42Mbps+1Mbps無限 ($78/月)">4.5G 20GB 42Mbps+1Mbps無限 ($78/月)</option>
+                  <option value="csl 4.5G 14GB 42Mbps無限 ($120/月)">4.5G 14GB 42Mbps無限 ($120/月)</option>
                   <option value="csl 4.5G 40GB 全速無限 ($158/月)">4.5G 40GB全速無限 ($158/月)</option>
                   <option value="csl 中小幼學生5G服務計劃 ($78/月)">中小幼學生5G服務計劃 ($78/月)</option>
                   <option value="🎓csl 5G大專生U-plan(日常用量) - 60GB ($98/月)">🎓5G大專生U-plan(日常用量) - 60GB ($98/月)</option>
@@ -1310,11 +1340,11 @@
       {
         id: "1000m-voucher-24m",
         speed: "⭐1000M 光纖入屋",
-        name: "24個月 · 一筆過：$4,988",
+        name: "24個月 · 💰一筆過：$4,988",
         price: "82.8",
         pricePrefix: "平均月費 $",
         priceSuffix: "‼",
-        contract: "24 個月合約 · 一筆過：$4,988（扣除3,000現金券後，平均月費$82.8‼）",
+        contract: "24 個月合約💰一筆過：4,988(扣除3,000現金券後，平均月費$82.8‼)",
         popular: false,
         tag: "🎁 送$3,000電子現金券",
         perks: [
@@ -1329,11 +1359,11 @@
       {
         id: "2500m-voucher-24m",
         speed: "⭐2500M 超級光纖",
-        name: "24個月 · 一筆過：$5,988",
+        name: "24個月 · 💰一筆過：$5,988",
         price: "124.5",
         pricePrefix: "平均月費 $",
         priceSuffix: "‼",
-        contract: "24 個月合約 · 一筆過：$5,988",
+        contract: "24 個月合約",
         popular: true,
         tag: "🎁 送$3,000券 + 免費Wi-Fi 7",
         perks: [
@@ -1387,6 +1417,7 @@
     const CSL_PLANS_DATA = [
       {
         id: "csl-5g-98-mnp",
+        category: "5g",
         speed: "csl 5G · 30GB",
         name: "指定供應商轉台限時優惠（需於2027年1月31日前成功轉台）",
         price: "98",
@@ -1408,6 +1439,7 @@
       },
       {
         id: "csl-5g-168-mnp",
+        category: "5g",
         speed: "csl 5G · 60GB",
         name: "攜號轉台 / 新號碼適用",
         price: "168",
@@ -1428,21 +1460,44 @@
         extraNote: ""
       },
       {
+        id: "csl-5g-198-100gb",
+        category: "5g",
+        speed: "csl 5G · 100GB",
+        name: "攜號轉台 / 新號碼適用",
+        price: "198",
+        pricePrefix: "月費 $",
+        priceSuffix: "+$18/月",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: true,
+        tag: "🔥 5G 100GB · 攜號轉台豁免$18行政費",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "100GB 全速 + 其後2Mbps（無限本地數據任用）",
+          "3GB 中國內地及澳門數據（黃金漫遊）",
+          "無限本地通話分鐘",
+          "國際長途電話 100 分鐘",
+          "免費來電過濾服務",
+          "「傾 King」App（免費漫遊通話服務）"
+        ],
+        extraNote: ""
+      },
+      {
         id: "csl-5g-gba-298-60gb",
-        speed: "csl 5G 中港澳三地數據 · 60GB",
-        name: "攜號轉台 / 新號碼適用 · 20GB三地共享黃金漫遊",
+        category: "5g",
+        speed: "csl 5G · 中港澳三地 60GB",
+        name: "攜號轉台 / 新號碼適用 · 60GB本地 + 20GB三地共享",
         price: "298",
         pricePrefix: "月費 $",
         priceSuffix: "+$18/月",
         contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
         popular: false,
-        tag: "🌏 中港澳三地數據計劃 · 攜號轉台 / 新號碼適用",
+        tag: "🌏 中港澳三地數據計劃",
         perks: [
           "攜號轉台豁免 $18 行政費",
           "60GB 全速本地數據",
-          "20GB + 其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
+          "20GB+其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
           "無限本地通話分鐘",
-          "漫遊語音通話 100 分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
+          "漫遊語音通話100分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
           "免費來電過濾服務",
           "豁免微信本地數據用量",
           "「傾 King」App（免費漫遊通話服務）"
@@ -1451,20 +1506,21 @@
       },
       {
         id: "csl-5g-gba-298-110gb",
-        speed: "csl 5G 中港澳三地數據 · 110GB",
-        name: "攜號轉台 / 新號碼適用 · 40GB三地共享黃金漫遊",
+        category: "5g",
+        speed: "csl 5G · 中港澳三地 110GB",
+        name: "攜號轉台 / 新號碼適用 · 110GB本地 + 40GB三地共享",
         price: "298",
         pricePrefix: "月費 $",
         priceSuffix: "+$18/月",
         contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
         popular: true,
-        tag: "🌏 中港澳三地大用量 · 攜號轉台 / 新號碼適用",
+        tag: "🌏 中港澳三地高用量 · 110GB+40GB",
         perks: [
           "攜號轉台豁免 $18 行政費",
           "110GB 全速本地數據",
-          "40GB + 其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
+          "40GB+其後512kbps（無限任用黃金漫遊數據，於香港、內地、澳門共享數據）",
           "無限本地通話分鐘",
-          "漫遊語音通話 100 分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
+          "漫遊語音通話100分鐘（於內地、澳門接聽及致電回港、內地及澳門）",
           "免費來電過濾服務",
           "豁免微信本地數據用量",
           "「傾 King」App（免費漫遊通話服務）"
@@ -1472,7 +1528,26 @@
         extraNote: ""
       },
       {
+        id: "csl-45g-78",
+        category: "45g",
+        speed: "csl 4.5G · 20GB",
+        name: "攜號轉台 / 新號碼適用",
+        price: "78",
+        pricePrefix: "$",
+        priceSuffix: "+$18/月 (原價$98+$18)",
+        contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
+        popular: true,
+        tag: "🔥 4.5G 入門特惠 · 攜號轉台 / 新號碼適用",
+        perks: [
+          "攜號轉台豁免 $18 行政費",
+          "20GB 42Mbps + 其後1Mbps（無限本地數據任用）",
+          "無限本地通話分鐘"
+        ],
+        extraNote: ""
+      },
+      {
         id: "csl-45g-120",
+        category: "45g",
         speed: "csl 4.5G · 14GB FUP",
         name: "攜號轉台 / 新號碼適用",
         price: "120",
@@ -1490,13 +1565,14 @@
       },
       {
         id: "csl-45g-158",
+        category: "45g",
         speed: "csl 4.5G · 40GB FUP",
         name: "攜號轉台 / 新號碼適用",
         price: "158",
         pricePrefix: "$",
         priceSuffix: "+$18/月 (原價$298+$18)",
         contract: "24/36個月合約 · 攜號轉台豁免$18行政費",
-        popular: false,
+        popular: true,
         tag: "4.5G 全速無限FUP + 中澳數據",
         perks: [
           "攜號轉台豁免 $18 行政費",
@@ -1508,6 +1584,7 @@
       },
       {
         id: "csl-student-5g-78",
+        category: "student",
         speed: "🎓 csl 中小幼學生5G",
         name: "攜號轉台 / 新號碼適用 · 須提供有效本地學生證或學生手冊",
         price: "78",
@@ -1526,6 +1603,7 @@
       },
       {
         id: "csl-uplan-5g-98",
+        category: "student",
         speed: "🎓csl 5G大專生U-plan(日常用量)",
         name: "攜號轉台 / 新號碼適用 · 60GB 全速+無限",
         price: "98",
@@ -1547,6 +1625,7 @@
       },
       {
         id: "csl-uplan-5g-138",
+        category: "student",
         speed: "🎓csl 5G大專生U-plan(高用量之選)",
         name: "攜號轉台 / 新號碼適用 · 100GB 全速+無限",
         price: "138",
@@ -1958,6 +2037,37 @@
       }
     }
 
+    // csl 計劃三大分類切換（5g / 45g / student）
+    function filterCslPlans(category) {
+      const activeClasses = [
+        "bg-gradient-to-r",
+        "from-[#0F3D2E]",
+        "to-[#14532D]",
+        "text-amber-300",
+        "font-black",
+        "shadow-md"
+      ];
+      const inactiveClasses = [
+        "bg-white",
+        "text-[#0F3D2E]",
+        "font-extrabold",
+        "hover:bg-amber-50"
+      ];
+
+      document.querySelectorAll(".csl-cat-btn").forEach((btn) => {
+        if (btn.dataset.cslCat === category) {
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+
+      const filteredPlans = CSL_PLANS_DATA.filter((plan) => plan.category === category);
+      renderServiceSubPlans("csl-plans-grid", filteredPlans, "csl-plan-select", "csl-form", "csl 流動通訊");
+    }
+
     function handleNowTvFormSubmit(event) {
       event.preventDefault();
       const plan = document.getElementById("nowtv-plan-select").value;
@@ -2270,7 +2380,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       renderPlans();
       renderServiceSubPlans("nowtv-plans-grid", NOWTV_PLANS_DATA, "nowtv-plan-select", "nowtv-form", "Now TV 服務");
-      renderServiceSubPlans("csl-plans-grid", CSL_PLANS_DATA, "csl-plan-select", "csl-form", "csl 流動通訊");
+      filterCslPlans("5g");
       renderSpecialEstates();
       updateRecommender("medium");
       initSnowfall();
