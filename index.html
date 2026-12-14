@@ -895,21 +895,13 @@
     <!-- csl 服務計劃卡片區 -->
     <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
-        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#0F3D2E] bg-emerald-100 border border-emerald-200 px-3.5 py-1 rounded-full">
-          📱 csl 聖誕精選月費計劃 · 攜號轉台／新號碼適用
-        </span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#0F3D2E]">選擇適合你嘅 csl 流動通訊計劃</h2>
-        <p class="mt-3 text-slate-600 text-sm sm:text-base">
-          支援攜號轉台（可提早預先鎖定聖誕優惠）及新號碼上台，亦歡迎查詢家庭多卡共享優惠。
-        </p>
-
-        <!-- csl 計劃三大分類篩選按鈕（5G計劃 / 4.5G計劃 / 學生計劃） -->
-        <div class="mt-7 inline-grid grid-cols-3 gap-2 sm:gap-3 p-1.5 bg-amber-100/80 border border-amber-300 rounded-2xl shadow-sm w-full max-w-lg">
+        <!-- csl 計劃四大分類篩選按鈕（5G計劃 / 4.5G計劃 / 學生計劃 / 長者計劃） -->
+        <div class="mt-7 inline-grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 p-1.5 bg-amber-100/80 border border-amber-300 rounded-2xl shadow-sm w-full max-w-2xl">
           <button
             type="button"
             data-csl-cat="5g"
             onclick="filterCslPlans('5g')"
-            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer bg-gradient-to-r from-[#0F3D2E] to-[#14532D] text-amber-300 shadow-md"
+            class="csl-cat-btn py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer bg-gradient-to-r from-[#0F3D2E] to-[#14532D] text-amber-300 shadow-md"
           >
             🚀 5G計劃
           </button>
@@ -917,7 +909,7 @@
             type="button"
             data-csl-cat="45g"
             onclick="filterCslPlans('45g')"
-            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
+            class="csl-cat-btn py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
           >
             📶 4.5G計劃
           </button>
@@ -925,9 +917,17 @@
             type="button"
             data-csl-cat="student"
             onclick="filterCslPlans('student')"
-            class="csl-cat-btn py-2.5 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
+            class="csl-cat-btn py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
           >
             🎓 學生計劃
+          </button>
+          <button
+            type="button"
+            data-csl-cat="elderly"
+            onclick="filterCslPlans('elderly')"
+            class="csl-cat-btn py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-white text-[#0F3D2E] hover:bg-amber-50"
+          >
+            👵🏻長者計劃👴🏻
           </button>
         </div>
       </div>
@@ -936,8 +936,8 @@
         <!-- 由 JS 渲染 csl 計劃卡片 -->
       </div>
 
-      <!-- 副卡追加優惠：數據共享專區 -->
-      <div class="mt-10 bg-gradient-to-r from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400/80 shadow-xl">
+      <!-- 副卡追加優惠：數據共享專區（僅限 5G計劃 顯示） -->
+      <div id="csl-addon-sim-banner" class="mt-10 bg-gradient-to-r from-[#0F3D2E] via-[#14532D] to-[#7F1D1D] text-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400/80 shadow-xl">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2">
             <span class="inline-flex items-center gap-1.5 text-xs font-black px-3.5 py-1 rounded-full bg-amber-400 text-[#0F3D2E]">
@@ -1011,6 +1011,8 @@
                   <option value="csl 中小幼學生5G服務計劃 ($78/月)">中小幼學生5G服務計劃 ($78/月)</option>
                   <option value="🎓csl 5G大專生U-plan(日常用量) - 60GB ($98/月)">🎓5G大專生U-plan(日常用量) - 60GB ($98/月)</option>
                   <option value="🎓csl 5G大專生U-plan(高用量之選) - 100GB ($138/月)">🎓5G大專生U-plan(高用量之選) - 100GB ($138/月)</option>
+                  <option value="👵🏻長者計劃 csl 5G - 20GB全速+無限 ($98/月)">👵🏻長者計劃 csl 5G - 20GB+1Mbps無限 ($98/月)</option>
+                  <option value="👵🏻長者計劃 csl 4.5G - 5GB全速+無限 ($58/月)">👵🏻長者計劃 csl 4.5G - 5GB+1Mbps無限 ($58/月)</option>
                   <option value="其他數據用量查詢">其他數據用量查詢</option>
                 </select>
               </div>
@@ -1624,26 +1626,47 @@
         extraNote: "🎓登記人須為有關學生證本人 並 提供有效學生證 ( 大專院校及大學 ) (須為 全日制學生或Mixed mode postgraduate學生) 或 持有2025-2026學年之大專院校入學許可信(Conditional Offer Letter)"
       },
       {
-        id: "csl-uplan-5g-138",
-        category: "student",
-        speed: "🎓csl 5G大專生U-plan(高用量之選)",
-        name: "攜號轉台 / 新號碼適用 · 100GB 全速+無限",
-        price: "138",
+        id: "csl-elderly-5g-98",
+        category: "elderly",
+        speed: "👵🏻長者計劃 · csl 5G👴🏻",
+        name: "適用於 65 歲或以上客戶 · 20GB全速+無限",
+        price: "98",
         pricePrefix: "月費 $",
-        priceSuffix: "+$18/月",
-        contract: "36個月合約",
+        priceSuffix: "/月",
+        contract: "24/36個月合約 · 永久豁免$18 隧道行政費",
         popular: true,
-        tag: "🎓 大專生 U-plan · 高用量之選",
+        tag: "👵🏻長者計劃 (適用於 65 歲或以上客戶)👴🏻",
         perks: [
-          "已豁免$18行政費(攜號轉台 / 新號碼適用)",
-          "100GB 全速+其後1Mbps(無限本地數據任用)",
-          "6GB 中國內地及澳門數據(黃金漫遊)",
+          "永久豁免$18 隧道行政費",
+          "20GB全速, 其後上限1mbps無限",
+          "3GB中國內地及澳門數據（黃金漫遊）",
           "無限本地通話分鐘",
-          "免費來電過濾服務",
-          "免費「傾 King 」App (免費漫遊通話服務)",
-          "免費黃Viu升級會員Lite"
+          "中國內地及澳門漫遊通話15分鐘",
+          "無限通話分鐘",
+          "免費「來電過濾服務」",
+          "免費郵寄賬單（原價 $10/ 月）"
         ],
-        extraNote: "🎓登記人須為有關學生證本人 並 提供有效學生證 ( 大專院校及大學 ) (須為 全日制學生或Mixed mode postgraduate學生) 或 持有2025-2026學年之大專院校入學許可信(Conditional Offer Letter)"
+        extraNote: "👵🏻👴🏻 適用於 65 歲或以上客戶，享永久豁免 $18 隧道行政費及免費郵寄賬單。"
+      },
+      {
+        id: "csl-elderly-45g-58",
+        category: "elderly",
+        speed: "👵🏻長者計劃 · csl 4.5G👴🏻",
+        name: "適用於 65 歲或以上客戶 · 5GB數據+無限",
+        price: "58",
+        pricePrefix: "月費 $",
+        priceSuffix: "/月",
+        contract: "24個月合約 · 永久豁免$18 隧道行政費",
+        popular: false,
+        tag: "👵🏻長者計劃 (適用於 65 歲或以上客戶)👴🏻",
+        perks: [
+          "永久豁免$18 隧道行政費",
+          "5GB 數據, 600 Mbps+其後1Mbps (無限本地數據任用)",
+          "無限通話分鐘",
+          "免費「來電過濾服務」",
+          "免費郵寄賬單（原價 $10/ 月）"
+        ],
+        extraNote: "👵🏻👴🏻 適用於 65 歲或以上客戶，享永久豁免 $18 隧道行政費及免費郵寄賬單。"
       }
     ];
 
@@ -2066,6 +2089,15 @@
 
       const filteredPlans = CSL_PLANS_DATA.filter((plan) => plan.category === category);
       renderServiceSubPlans("csl-plans-grid", filteredPlans, "csl-plan-select", "csl-form", "csl 流動通訊");
+
+      const addonSimBanner = document.getElementById("csl-addon-sim-banner");
+      if (addonSimBanner) {
+        if (category === "5g") {
+          addonSimBanner.classList.remove("hidden");
+        } else {
+          addonSimBanner.classList.add("hidden");
+        }
+      }
     }
 
     function handleNowTvFormSubmit(event) {
