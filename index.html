@@ -1034,6 +1034,7 @@
                   <option value="CMHK 中國移動香港">CMHK 中國移動香港</option>
                   <option value="SmarTone 數碼通">SmarTone 數碼通</option>
                   <option value="3 HK">3 HK</option>
+                  <option value="Sun Mobile">Sun Mobile</option>
                   <option value="HKBN 香港寬頻">HKBN 香港寬頻</option>
                   <option value="SoSIM / Birdie 自由鳥 / 儲值卡">SoSIM / Birdie 自由鳥 / 儲值卡</option>
                   <option value="其他電訊商">其他電訊商</option>
@@ -1307,94 +1308,111 @@
     // 統一寬頻計劃數據庫（網上行光纖及 5G 家居寬頻）
     const PLANS_DATA = [
       {
-        id: "1000m-fiber",
+        id: "1000m-xmas",
         speed: "1000M",
-        name: "極速光纖入屋寬頻",
+        name: "光纖入門版",
         price: "108",
-        pricePrefix: "月費低至 $",
-        priceSuffix: "/月",
-        contract: "24/36 個月合約 · 指定地址豁免最高$980安裝費",
+        contract: "36 個月合約",
         popular: false,
-        tag: "🏠 家庭入門首選",
+        tag: "❄️ 光纖入門 · 高性價比",
         perks: [
-          "1000Mbps 對等極速光纖入屋",
-          "無限上網數據用量，穩定低時延",
-          "指定地址豁免最高 $980 安裝費",
-          "免費借用高規格光纖數據機"
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "Now TV app探索組合",
+          "Router Wifi 6",
+          "豁免最高$980安裝費"
         ],
         extraNote: ""
       },
       {
-        id: "2500m-fiber",
+        id: "2500m-xmas",
         speed: "2500M",
-        name: "F5G-A 光纖超級寬頻（皇牌之選）",
+        name: "皇牌之選",
         price: "148",
-        pricePrefix: "月費低至 $",
-        priceSuffix: "/月",
-        contract: "24/36 個月合約 · 指定地址豁免最高$980安裝費",
+        contract: "36 個月合約",
         popular: true,
-        tag: "🎄 12月聖誕皇牌 · 最受歡迎",
+        tag: "🎄 人氣首選 · 最多家庭選用",
         perks: [
-          "2500Mbps 世代超高速光纖頻寬",
-          "適合多部 4K 串流、電競打機及居家辦公",
-          "附送 NETVIGATOR SHIELD 網絡安全防護",
-          "指定地址豁免最高 $980 安裝費"
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻",
+          "Now TV app探索組合",
+          "Netvigator Shield 防毒服務",
+          "豁免最高$980安裝費"
         ],
         extraNote: ""
       },
       {
-        id: "2x1000m-fiber",
-        speed: "2x1000M",
-        name: "雙獨立 IP 多連接光纖寬頻",
-        price: "158",
-        pricePrefix: "月費低至 $",
-        priceSuffix: "/月",
-        contract: "24/36 個月合約 · 兩組獨立 1000M 線路",
+        id: "1000m-voucher-24m",
+        speed: "⭐1000M 光纖入屋",
+        name: "24個月 · 💰一筆過：$4,988",
+        price: "82.8",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "24 個月合約💰一筆過：4,988(扣除3,000現金券後，平均月費$82.8‼)",
         popular: false,
-        tag: "🎮 電競 / 直播 / WFH 分流神器",
+        tag: "🎁 送$3,000電子現金券",
         perks: [
-          "提供兩組擁有獨立 IP 之 1000M 線路",
-          "工作電腦與家庭娛樂設備完全獨立分流互不干擾",
-          "附送 NETVIGATOR SHIELD 網絡安全防護",
-          "指定地址豁免最高 $980 安裝費"
+          "1000Mbps 下載 / 1000Mbps 上載",
+          "HKT 家居電話服務",
+          "Now TV app探索組合",
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
         ],
-        extraNote: ""
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
       },
       {
-        id: "5g-wifi6",
-        speed: "5G 家居寬頻",
-        name: "5G 家居寬頻服務（配備 Wi-Fi 6 Router）",
+        id: "2500m-voucher-24m",
+        speed: "⭐2500M 超級光纖",
+        name: "24個月 · 💰一筆過：$5,988",
+        price: "124.5",
+        pricePrefix: "平均月費 $",
+        priceSuffix: "‼",
+        contract: "24 個月合約",
+        popular: true,
+        tag: "🎁 送$3,000券 + 免費Wi-Fi 7",
+        perks: [
+          "2500Mbps 下載 / 2500Mbps 上載",
+          "F5G-A 超級寬頻",
+          "Router Wi-Fi7",
+          "Now TV app探索組合",
+          "HKT 家居電話服務",
+          "豁免最高$980安裝費",
+          "🎁$3,000 手機及智能家電電子現金券"
+        ],
+        extraNote: "📱手機及智能家電電子現金券：以優惠價入手最新人氣電子產品，包括 Samsung S26、iPad、智能電視(小米,TCL,Samsung)等，結帳時更可使用 coupon 再扣減"
+      },
+      {
+        id: "5g-108-xmas",
+        speed: "5G 家居寬頻 Wifi 6",
+        name: "5G 家居寬頻服務(✨指定地址)",
         price: "108",
-        pricePrefix: "月費 $",
-        priceSuffix: "/月",
-        contract: "36 個月合約 · 免拉線即插即用 · 14日試用保證",
+        contract: "36個月合約",
         popular: false,
-        tag: "📶 唐樓 / 村屋 / 租屋免安裝首選",
+        tag: "📶 免拉線 · 即插即用",
         perks: [
-          "無需師傅上門拉線，插電即用極速上網",
-          "每月 250GB 全速 5G 數據 + 其後無限數據任用",
-          "包借用高效能 Wi-Fi 6 路由器",
-          "享 14 日試用保證及 NETVIGATOR SHIELD 防護"
+          "Wifi 6 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
         ],
-        extraNote: "✨ 優惠適用於指定地址並受條款及細則約束。"
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
       },
       {
-        id: "5g-wifi7",
-        speed: "5G 家居寬頻",
-        name: "5G 家居寬頻服務（升級 Wi-Fi 7 Router）",
+        id: "5g-168-xmas",
+        speed: "5G 家居寬頻 Wifi 7",
+        name: "5G 家居寬頻服務(✨指定地址)",
         price: "168",
-        pricePrefix: "月費 $",
-        priceSuffix: "/月",
-        contract: "36 個月合約 · 免拉線即插即用 · 14日試用保證",
-        popular: false,
-        tag: "🚀 旗艦 Wi-Fi 7 · 覆蓋更廣更穩",
+        contract: "36個月合約",
+        popular: true,
+        tag: "🚀 5G 旗艦 · 配 Wi-Fi 7",
         perks: [
-          "升級配備最新世代 Wi-Fi 7 路由器，穿牆力更強",
-          "每月 250GB 全速 5G 數據 + 其後無限數據任用",
-          "無需師傅上門安裝，搬屋自攜即插即用",
-          "享 14 日試用保證及 NETVIGATOR SHIELD 防護"
+          "Wifi 7 Router",
+          "250GB + 無限數據",
+          "Netvigator Shield 防毒服務",
+          "有14日試用保證",
+          "無需安裝, 即插即用"
         ],
-        extraNote: "✨ 優惠適用於指定地址並受條款及細則約束。"
+        extraNote: "📶 5G家居寬頻服務本地流動數據每月250GB，其後可繼續使用本地流動數據服務而不受速度限制"
       }
     ];
 
