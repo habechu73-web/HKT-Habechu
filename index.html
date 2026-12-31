@@ -91,40 +91,15 @@
   <!-- 1. 頂部黏性導航列 (Sticky Navbar) -->
   <header class="sticky top-0 z-50 bg-[#271913]/95 backdrop-blur-md border-b border-amber-400/30 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+      <div class="flex items-center justify-between h-28 sm:h-32 gap-3">
         <!-- 品牌 Logo 與部門名稱 -->
-        <a href="#top" onclick="switchServiceTab('broadband')" class="flex items-center gap-3 group min-w-0">
-          <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center">
+        <a href="#top" onclick="switchServiceTab('broadband')" class="flex items-center gap-4 group min-w-0">
+          <div class="relative w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center">
             <img
-              src="/telecom_yorozuya.jpeg"
+              src="https://broadband-habechu.vercel.app/telecom_yorozuya.jpeg"
               alt="HKT 家居寬頻萬事屋 Logo"
-              class="w-full h-full object-cover relative z-10"
-              onerror="this.style.display='none'"
+              class="w-full h-full object-cover"
             />
-            <!-- 內嵌專屬品牌矢量 ICON -->
-            <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0" aria-hidden="true">
-              <defs>
-                <linearGradient id="navHouseGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38BDF8" />
-                  <stop offset="100%" stop-color="#F59E0B" />
-                </linearGradient>
-              </defs>
-              <rect width="120" height="120" fill="#091E32" />
-              <path d="M22 56 L60 25 L98 56 V96 H22 Z" fill="none" stroke="url(#navHouseGrad)" stroke-width="5" stroke-linejoin="round" />
-              <path d="M42 17 Q60 5 78 17" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
-              <path d="M49 23 Q60 15 71 23" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" />
-              <circle cx="31" cy="54" r="6" fill="#CBD5E1" />
-              <circle cx="89" cy="54" r="6" fill="#CBD5E1" />
-              <rect x="37" y="45" width="46" height="33" rx="12" fill="#F8FAFC" />
-              <rect x="42" y="50" width="36" height="23" rx="8" fill="#0F172A" />
-              <circle cx="52" cy="60" r="3.5" fill="#38BDF8" />
-              <circle cx="68" cy="60" r="3.5" fill="#38BDF8" />
-              <path d="M54 66 Q60 70 66 66" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M42 45 Q60 32 78 45 Z" fill="#F97316" />
-              <rect x="40" y="43" width="40" height="4" rx="2" fill="#38BDF8" />
-              <rect x="18" y="84" width="84" height="22" rx="7" fill="#0F2942" stroke="#38BDF8" stroke-width="2" />
-              <text x="60" y="99" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="sans-serif">家居寬頻萬事屋</text>
-            </svg>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -170,7 +145,7 @@
   </header>
 
   <!-- 醒目大型服務分頁導覽列 -->
-  <div id="service-selector-bar" class="sticky top-16 sm:top-20 z-40 bg-gradient-to-r from-[#FDF8F3]/95 via-[#FFFDF9]/95 to-[#FEF3C7]/60 backdrop-blur-md border-b-2 border-amber-300/80 shadow-md">
+  <div id="service-selector-bar" class="sticky top-28 sm:top-32 z-40 bg-gradient-to-r from-[#FDF8F3]/95 via-[#FFFDF9]/95 to-[#FEF3C7]/60 backdrop-blur-md border-b-2 border-amber-300/80 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-2.5">
         <div class="text-xs sm:text-sm font-black text-[#271913] flex items-center gap-1.5 shrink-0">
@@ -274,7 +249,7 @@
     <section id="plans" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#5C2D16] bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
-          🎆 2027年元旦限定 · 光纖寬頻及 5G 家居寬頻統一格價
+          🎆 2027年元旦限定 · 光纖寬頻及 5G 家居寬頻
         </span>
         <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#271913]">選擇適合你屋企嘅元旦寬頻計劃</h2>
         <p class="mt-3 text-slate-600 text-sm sm:text-base">
@@ -579,71 +554,6 @@
                 >
                   <span>🎆 WhatsApp 查詢此元旦推薦計劃</span>
                 </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 常見問題 FAQ Accordion (#faq) -->
-    <section id="faq" class="py-16 sm:py-20 bg-[#F8F3EA]/60 border-t border-amber-200/70">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#271913] bg-amber-100 border border-amber-300 px-3.5 py-1 rounded-full">
-            ❓ 常見問題
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-black text-[#271913]">申請及寬頻常見問題</h2>
-        </div>
-
-        <div class="space-y-4">
-          <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#271913] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-              <span>Q1. 2x1000M 多連接寬頻是什麼？</span>
-              <span class="faq-icon text-xl font-normal text-[#5C2D16]">+</span>
-            </button>
-            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
-              2x1000M 多連接寬頻服務以提供 <strong>兩組擁有獨立IP 1000M的線路</strong>，可分隔不同的應用及連線，提升寬頻上網質素。
-            </div>
-          </div>
-
-          <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#271913] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-              <span>Q2. NETVIGATOR SHIELD是什麼？</span>
-              <span class="faq-icon text-xl font-normal text-[#5C2D16]">+</span>
-            </button>
-            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3 space-y-2">
-              <p>NETVIGATOR SHIELD為所有連接至家中網上行寬頻的裝置提供即時保護。</p>
-              <p>毋須安裝任何軟件便可保障您家居網絡的網上安全。</p>
-              <p>任何物聯網裝置，包括智能電話、平板電腦、Mac 及個人電腦，只須簡單地連接到您的網上行寬頻網絡，即可有助抵禦網路釣魚、惡意軟體及阻止潛在的殭屍網絡連接。</p>
-            </div>
-          </div>
-
-          <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#271913] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-              <span>Q3. 我現時用緊其他寬頻供應商，可以提早幾耐做轉台優惠登記？</span>
-              <span class="faq-icon text-xl font-normal text-[#5C2D16]">+</span>
-            </button>
-            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
-              由其他寬頻供應商轉台之客戶，最快可於現有合約到期 <strong>3-12個月</strong> 預先登記並鎖定限定優惠價！自選生效日期 <strong>（最長365日內生效）</strong>，確保新舊寬頻無縫銜接，唔會出現斷網空窗期或雙重交費。
-            </div>
-          </div>
-
-          <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#271913] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-              <span>Q4. 填表之後會唔會自動申請？</span>
-              <span class="faq-icon text-xl font-normal text-[#5C2D16]">+</span>
-            </button>
-            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-amber-100 pt-3">
-              <strong>絕對唔會。</strong>表格只供 WhatsApp 專員查詢計劃，唔代表正式申請寬頻服務。
-            </div>
-          </div>
-
-          <div class="border border-amber-200/90 rounded-2xl overflow-hidden bg-[#FFFDF9]">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-[#271913] flex justify-between items-center hover:bg-amber-50/70 transition-colors cursor-pointer">
-              <span>Q5. 甚麼是F5G-A ?</span>
-              <span class="faq-icon text-xl font-normal text-[#5C2D16]">+</span>
-            </button>
               </div>
             </div>
           </div>
@@ -1113,23 +1023,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-amber-300/20">
         <div class="md:col-span-5 space-y-4">
-          <div class="flex items-center gap-3.5">
-            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden flex items-center justify-center">
-              <img src="/telecom_yorozuya.jpeg" alt="HKT 家居寬頻萬事屋 Logo" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'" />
-              <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0" aria-hidden="true">
-                <rect width="120" height="120" fill="#091E32" />
-                <path d="M22 56 L60 25 L98 56 V96 H22 Z" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linejoin="round" />
-                <path d="M42 17 Q60 5 78 17" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
-                <path d="M49 23 Q60 15 71 23" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" />
-                <rect x="37" y="45" width="46" height="33" rx="12" fill="#F8FAFC" />
-                <rect x="42" y="50" width="36" height="23" rx="8" fill="#0F172A" />
-                <circle cx="52" cy="60" r="3.5" fill="#38BDF8" />
-                <circle cx="68" cy="60" r="3.5" fill="#38BDF8" />
-                <path d="M54 66 Q60 70 66 66" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M42 45 Q60 32 78 45 Z" fill="#F97316" />
-                <rect x="18" y="84" width="84" height="22" rx="7" fill="#0F2942" stroke="#38BDF8" stroke-width="2" />
-                <text x="60" y="99" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="sans-serif">家居寬頻萬事屋</text>
-              </svg>
+          <div class="flex items-center gap-4">
+            <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-[#0B253A] to-[#071826] border-2 border-amber-300/80 shadow-md shrink-0 overflow-hidden flex items-center justify-center">
+              <img
+                src="https://broadband-habechu.vercel.app/telecom_yorozuya.jpeg"
+                alt="HKT 家居寬頻萬事屋 Logo"
+                class="w-full h-full object-cover"
+              />
             </div>
             <div>
               <div class="text-white font-black text-xl tracking-tight leading-tight">HKT 家居寬頻萬事屋</div>
