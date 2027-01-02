@@ -2258,6 +2258,14 @@
       updateRecommender("medium");
       initFireworks();
     });
-  </script>
+  </script>const extraNoteHtml = plan.extraNote ? `
+${plan.extraNote}
+` : ""; const bannerImgHtml = plan.bannerImg ? `
+${plan.speed} 宣傳橫幅
+` : ""; return `
+${plan.tag}
+${plan.speed}
+${plan.name}
+${bannerImgHtml}
 </body>
 </html>
