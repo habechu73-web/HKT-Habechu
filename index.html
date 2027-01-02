@@ -1593,7 +1593,7 @@
         contract: "24/36 個月合約 · 支援第三方 HBO Max 應用程式",
         popular: false,
         tag: "🎬 影視劇集精選",
-        bannerImg: "hbo-max-banner.jpeg",
+        bannerImg: "image_0e977e.png",
         perks: [
           "亞洲星級娛樂組合 - 匯聚本地與亞洲年度賣座電影、獨家港產得獎佳作、熱門華語劇、日韓劇、綜藝、紀實、動漫、兒童節目",
           "歐美星級娛樂組合 - 匯聚荷里活及歐洲電影鉅製、精彩得獎作品、全球人氣劇集及多元綜藝娛樂"
@@ -1610,24 +1610,7 @@
         contract: "24/36 個月合約 · 支援第三方 HBO Max 應用程式",
         popular: true,
         tag: "✨ 全新《哈利波特》劇集 · HBO Max 歐美娛樂",
-        bannerImg: "hbo-max-banner.jpeg",
-        perks: [
-          "亞洲星級娛樂組合 - 匯聚本地與亞洲年度賣座電影、獨家港產得獎佳作、熱門華語劇、日韓劇、綜藝、紀實、動漫、兒童節目",
-          "歐美星級娛樂組合 - 匯聚荷里活及歐洲電影鉅製、精彩得獎作品、全球人氣劇集及多元綜藝娛樂"
-        ],
-        extraNote: "HBO Max (標準版）：可同時在兩部裝置上於第三方 HBO Max 應用程式以全高清畫質觀看。<br />HBO Max (高級版)：可同時在四部裝置上於第三方 HBO Max 應用程式以 4K UHD 及杜比全景聲觀看。<br />Now 星級娛樂精選中的大部分 HBO Max 節目可透過第三方 HBO Max 應用程式觀看。<br />*HBO Max 節目內容暫不支援於華為設備播放。"
-      },
-      {
-        id: "nowtv-western-hbo-max",
-        speed: "歐美星級娛樂組合(HBO Max)",
-        name: "HBO Max 標準 $88 (原價$118) / 高級 $108 (原價$138)",
-        price: "88",
-        pricePrefix: "月費低至 $",
-        priceSuffix: " 起",
-        contract: "24/36 個月合約 · 支援第三方 HBO Max 應用程式",
-        popular: true,
-        tag: "✨ 全新《哈利波特》劇集 · HBO Max 歐美娛樂",
-        bannerImg: "hbo-max-banner.jpeg",
+        bannerImg: "image_0e977e.png",
         perks: [
           "包羅荷里活及歐洲電影鉅製、精彩得獎作品、全球人氣劇集，以及多元綜藝娛樂（脫口秀、實境真人秀及明星烹飪節目等）",
           "由 HBO Max、BBC、AXN 及 MOViE MOViE 等國際知名平台提供頻道直播及自選服務，更可同時收看由 Now Studio 精心準備的獨家劇集及娛樂節目"
@@ -1783,11 +1766,7 @@
               <ul class="mt-5 space-y-2.5">${perksHtml}</ul>
               ${extraNoteHtml}
             </div>
-  const bannerImgHtml = plan.bannerImg
-          ? `<div class="mt-4 rounded-xl overflow-hidden border ${isPop ? "border-[#FFE5B4]/60 shadow-md" : "border-[#F4975E]/40 shadow-sm"}">
-               <img src="${plan.bannerImg}" alt="${plan.speed} 宣傳橫幅" class="w-full h-auto object-cover block" />
-             </div>`
-          : "";
+
             <div class="mt-7 space-y-2.5">
               <button
                 type="button"
@@ -1868,7 +1847,7 @@
               </div>
               <div class="text-2xl sm:text-3xl font-black tracking-tight ${isPop ? "text-white" : "text-[#7C2D12]"}">${plan.speed}</div>
               <div class="text-sm font-bold mt-1.5 ${isPop ? "text-[#FFF0D4]" : "text-[#D94136]"}">${plan.name}</div>
- ${bannerImgHtml}
+
               <div class="mt-5 pb-5 border-b ${dividerColor} flex items-baseline gap-1 flex-wrap">
                 <span class="text-sm font-bold ${subTextColor}">${plan.pricePrefix || "月費 $"}</span>
                 <span class="text-4xl font-black tracking-tight">${plan.price}</span>
@@ -2262,6 +2241,6 @@
       updateRecommender("medium");
       initFireworks();
     });
- </script>
- </body>
- </html>
+  </script>
+</body>
+</html>
