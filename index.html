@@ -1783,7 +1783,11 @@
               <ul class="mt-5 space-y-2.5">${perksHtml}</ul>
               ${extraNoteHtml}
             </div>
-
+  const bannerImgHtml = plan.bannerImg
+          ? `<div class="mt-4 rounded-xl overflow-hidden border ${isPop ? "border-[#FFE5B4]/60 shadow-md" : "border-[#F4975E]/40 shadow-sm"}">
+               <img src="${plan.bannerImg}" alt="${plan.speed} 宣傳橫幅" class="w-full h-auto object-cover block" />
+             </div>`
+          : "";
             <div class="mt-7 space-y-2.5">
               <button
                 type="button"
@@ -1864,7 +1868,7 @@
               </div>
               <div class="text-2xl sm:text-3xl font-black tracking-tight ${isPop ? "text-white" : "text-[#7C2D12]"}">${plan.speed}</div>
               <div class="text-sm font-bold mt-1.5 ${isPop ? "text-[#FFF0D4]" : "text-[#D94136]"}">${plan.name}</div>
-
+ ${bannerImgHtml}
               <div class="mt-5 pb-5 border-b ${dividerColor} flex items-baseline gap-1 flex-wrap">
                 <span class="text-sm font-bold ${subTextColor}">${plan.pricePrefix || "月費 $"}</span>
                 <span class="text-4xl font-black tracking-tight">${plan.price}</span>
@@ -2258,14 +2262,6 @@
       updateRecommender("medium");
       initFireworks();
     });
-  </script>const extraNoteHtml = plan.extraNote ? `
-${plan.extraNote}
-` : ""; const bannerImgHtml = plan.bannerImg ? `
-${plan.speed} 宣傳橫幅
-` : ""; return `
-${plan.tag}
-${plan.speed}
-${plan.name}
-${bannerImgHtml}
-</body>
-</html>
+ </script>
+ </body>
+ </html>
